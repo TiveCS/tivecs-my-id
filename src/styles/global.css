@@ -1,0 +1,25 @@
+@import "@fontsource-variable/noto-sans-jp";
+@import "@fontsource-variable/geist";
+@import "tailwindcss";
+
+/* Color pallete candidate 1
+#f8f4e9 = white
+#a7c957 = spring green
+#1c1c1c = black
+*/
+
+/* Color pallete candidate 2
+#111314 = black
+#FDD4BD = font, light pinkish (seashell pink)
+#F37F94 = eosine pink
+#AFD472 = bamboo green
+*/
+
+@theme {
+    --font-tivecs: "Noto Sans JP", sans-serif;
+    --font-geist: "Geist", sans-serif;
+    --color-foreground: #f8f4e9;
+    --color-cta-primary: #a7c957;
+    --color-cta-secondary: #f37f94;
+    --color-background: #1c1c1c;
+}
