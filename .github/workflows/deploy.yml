@@ -1,0 +1,70 @@
+name: Build + deploy tivecs-my-id
+
+# Runs entirely on the VPS's own self-hosted runner. Builds the Astro site
+# and deploys it blue/green: renders into the release directory that isn't
+# currently live, sanity-checks the build output, flips the `current`
+# symlink, then verifies the live site over HTTP. A failed HTTP check flips
+# `current` straight back to the previous release — automatic rollback,
+# no human watching required.
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, tivecs-my-id]
+    concurrency:
+      group: tivecs-my-id-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install deps
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Deploy (blue/green with automatic rollback)
+        run: |
+          set -euo pipefail
+          RELEASES=/var/www/tivecs-my-id-releases
+          CURRENT_LINK="$RELEASES/current"
+
+          CURRENT_TARGET=$(readlink -f "$CURRENT_LINK")
+          if [ "$CURRENT_TARGET" = "$(readlink -f "$RELEASES/blue")" ]; then
+            TARGET=green
+          else
+            TARGET=blue
+          fi
+          TARGET_DIR="$RELEASES/$TARGET"
+
+          rsync -a --delete "$GITHUB_WORKSPACE/dist/" "$TARGET_DIR/"
+
+          if [ ! -f "$TARGET_DIR/index.html" ]; then
+            echo "Build sanity check failed: no index.html in $TARGET_DIR"
+            exit 1
+          fi
+
+          PREVIOUS_TARGET_DIR="$CURRENT_TARGET"
+          ln -sfn "$TARGET_DIR" "$CURRENT_LINK"
+
+          sleep 1
+          STATUS=$(curl -sS -o /dev/null -w '%{http_code}' https://tivecs.my.id/)
+          if [ "$STATUS" = "200" ]; then
+            echo "Deploy OK: $TARGET is now live (HTTP $STATUS)"
+          else
+            echo "HTTP check failed (status=$STATUS) — rolling back to previous release"
+            ln -sfn "$PREVIOUS_TARGET_DIR" "$CURRENT_LINK"
+            exit 1
+          fi
