@@ -40,10 +40,21 @@ export const jobs = [
     note: "Building with C# and Blazor. Joined with zero C# knowledge and learned it on the job.",
     stack: "C# · .NET · Blazor",
   },
+  {
+    when: "2023",
+    title: "Fullstack Developer Intern, Telkom Witel Solo",
+    note: "Intern project: AMDA. [What AMDA does]",
+    stack: "[AMDA STACK]",
+  },
 ];
 
 export const story = [
-  { when: "2023", title: "React and Next.js", note: "[What you built or learned]" },
+  {
+    when: "2024",
+    title: "Graduated, with SIABDes TAXIon",
+    note: "Capstone: an accounting app for village-owned enterprises (BUMDes), following the SAK EMKM standard. Built with NestJS, Docker, Next.js and PostgreSQL.",
+  },
+  { when: "2023", title: "React", note: "Learned React." },
   { when: "2022", title: "Switched to web development", note: "Back ends with NestJS." },
   { when: "2020", title: "College", note: "Telkom University, Rekayasa Perangkat Lunak (bachelor's)." },
   { when: "2018", title: "Java", note: "Wrote Java to extend what Minecraft could do." },
