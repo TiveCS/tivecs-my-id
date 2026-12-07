@@ -1,0 +1,21 @@
+---
+import { icons, type IconName } from "../data/graphics";
+
+interface Props {
+    name: IconName;
+    size?: number;
+    class?: string;
+}
+
+const { name, size = 22, class: className } = Astro.props;
+---
+
+<svg
+    aria-hidden="true"
+    viewBox="0 0 256 256"
+    width={size}
+    height={size}
+    fill="currentColor"
+    class={className}
+    set:html={icons[name]}
+/>

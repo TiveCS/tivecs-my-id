@@ -1,0 +1,25 @@
+---
+// The swatch strip at the top of each section: three colour blocks
+// whose widths follow the given ratios. Hidden on phones.
+interface Props {
+    swatches: { color: string; flex: number; outline?: string }[];
+    names: string;
+    namesClass?: string;
+}
+const { swatches, names, namesClass } = Astro.props;
+---
+
+<div class="pal swatch-strip flex h-[110px]" aria-hidden="true">
+    {
+        swatches.map((s) => (
+            <span
+                style={{
+                    flex: s.flex,
+                    background: s.color,
+                    border: s.outline ? `1px solid ${s.outline}` : undefined,
+                }}
+            />
+        ))
+    }
+</div>
+<span class:list={["mono pal", namesClass]}>{names}</span>

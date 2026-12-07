@@ -1,0 +1,51 @@
+---
+import Icon from "../Icon.astro";
+import Palette from "./Palette.astro";
+import { stackGroups } from "../../data/landing";
+import { logos } from "../../data/graphics";
+---
+
+<section id="stack" class="plate bg-yellow-green text-black">
+    <div class="flex flex-col gap-5">
+        <Palette
+            swatches={[
+                { color: "var(--color-yellow-green)", flex: 3, outline: "rgb(17 19 20 / 0.3)" },
+                { color: "var(--color-black)", flex: 1 },
+                { color: "var(--color-kinari)", flex: 2 },
+            ]}
+            names="Yellow Green · Black · Kinari"
+        />
+        <h2 class="plate-title">Stack</h2>
+        <p class="m-0 text-base leading-relaxed text-ink-moss">
+            Tools I work with, by name and logo.
+        </p>
+    </div>
+    <div class="flex flex-col gap-7">
+        {
+            stackGroups.map((g) => (
+                <div class="flex flex-col gap-3">
+                    <h3 class="mono m-0 inline-flex items-center gap-2 text-ink-moss">
+                        <Icon name={g.icon} size={16} />
+                        {g.label}
+                    </h3>
+                    <ul class="stack">
+                        {g.items.map((name) => (
+                            <li>
+                                <svg
+                                    role="img"
+                                    aria-label={`${name} logo`}
+                                    viewBox={logos[name].viewBox}
+                                    width="40"
+                                    height="40"
+                                    fill="currentColor"
+                                    set:html={logos[name].body}
+                                />
+                                <span>{name}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ))
+        }
+    </div>
+</section>
