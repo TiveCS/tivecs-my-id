@@ -4,7 +4,7 @@ The visual system of tivecs.my.id, called **Swatch book**. It was taken from the
 
 The design reference is the Swatch book design system artifact: https://claude.ai/artifact/Spy6V5D2HRDowd7VV5QZ5P. If this file and the artifact disagree, ask Zero which one is right.
 
-Everything under **Proposed** below is a guess for future pages (blog, all projects). It is not approved. Do not build it until Zero approves a design and gives a build command (see `CLAUDE.md`).
+Everything under **Proposed** below is a guess for future pages (all projects). It is not approved. Do not build it until Zero approves a design and gives a build command (see `CLAUDE.md`).
 
 ## Content
 
@@ -28,6 +28,7 @@ Tokens live in `src/styles/global.css` under `@theme`, so each one is also a Tai
 | `ink-warm` | #4A3D36 | support | Mono labels and hover ink on Seashell Pink. |
 | `ink-moss` | #1F2A17 | support | Quiet text on Yellow Green. |
 | `ink-muted` | #4D4A44 | support | Body copy and captions on Kinari. |
+| `paper` | #FFFDF7 | support | Reading paper under blog articles, the search box and empty swatches. |
 
 Alpha values used with these colours:
 
@@ -48,6 +49,7 @@ Each section owns one ground and a three-colour strip at 3 : 2 : 1:
 | Projects | Eosine Pink | Black | Eosine Pink · Seashell Pink · Black |
 | Stack | Yellow Green | Black, Ink moss | Yellow Green · Black · Kinari |
 | Contact | Seashell Pink | Black, Ink warm | Seashell Pink · Eosine Pink · Moegi |
+| Blog | Kinari | Sumi, Ink muted, Moegi accents | Kinari · Moegi · Sumi |
 
 Contrast rules:
 
@@ -119,23 +121,27 @@ Motion is CSS only, with no library. Everything is visible by default, and motio
 
 With reduced motion, colour and focus feedback stay; band growth, arrow nudges, the load sequence and smooth scroll are dropped. Each page gets one authored moment, the lay-down on load. Everything else is small feedback.
 
+## Components (blog, 404, header and footer)
+
+Approved by Zero on 2026-12-07 and built:
+
+- **Hero shortcuts**: a 2px Sumi rule, then Blog, GitHub, LinkedIn and Email as 16px/900 links with 20px icons. Replaces the old palette chips. Two columns on phones.
+- **Site header** (every page but the landing): name with five mini swatches, then the bands laid flat as tabs (Experience, Projects, Stack, Contact, Blog on Kinari, Resume). The current page gets a 4px Sumi underline. Two rows of three on phones.
+- **Site footer**: Sumi ground, name and role line, links, and the five-colour strip along the bottom edge. The landing links to Blog, Resume and Back to top; other pages link to GitHub, LinkedIn and Email.
+- **Buttons**: 48px, square. Primary is Sumi and turns Moegi on hover; outline is a 2px Sumi inset. Full width and stacked on phones.
+- **Tags** (mono, 28px, 1px outline) and **filter chips** (mono, 36px; pressed is Sumi).
+- **Search box**: 52px on Paper with a 2px Sumi inset; a 3px Moegi ring on focus; "/" focuses it.
+- **Post row**: 150px date column, 26px/900 title (the newest post up to 40px), description, tags, arrow. Grouped by year under a 2px Moegi rule.
+- **Article**: sticky facts, "On this page" list with a Moegi marker on the current section, Paper body at 18px/1.75 and 68ch, Sumi code blocks with a language label, blockquotes as a full Moegi callout, older and newer links.
+- **Empty swatch**: a hatched, empty swatch card used by the blog empty states and the 404 page ("This page isn't in the book").
+- External links open in a new tab, with a screen-reader note.
+
+Motion added: a Moegi reading-progress bar tied to scroll on articles (only where `animation-timeline: scroll()` is supported and motion is allowed), and header tabs widen on hover on desktop.
+
 ## Proposed (not approved, do not build)
 
-These are pieces for future pages, built only from the tokens above:
-
-- Sub-page header
-- Buttons: primary is Sumi and turns Moegi on hover; outline is 2px; text link has a Moegi underline; all 48px tall and square
-- Tags and filter chips (mono, 28–36px tall)
-- Project list row
-- Blog post row
-- Article text: 18px/1.75 body, max 68ch, on a lighter paper (#FFFDF7)
-- Previous and next links
-- Footer with a five-colour strip
-- Empty state
-
-See the design system artifact for previews.
+- Project list row and the all-projects page.
 
 Open questions for Zero:
 
-- Which colour should the blog use? It has no band.
 - Which filter categories should the all-projects page have?

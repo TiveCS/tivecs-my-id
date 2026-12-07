@@ -1,6 +1,7 @@
 ---
 import Icon from "./Icon.astro";
-import { bands, profile } from "../data/landing";
+import NewTabNote from "./site/NewTabNote.astro";
+import { bands, newTab, profile, shortcuts } from "../data/landing";
 ---
 
 <section class="hero">
@@ -58,18 +59,16 @@ import { bands, profile } from "../data/landing";
                 {profile.summary}
             </p>
         </div>
-        <div class="pal flex flex-wrap items-center gap-x-5 gap-y-3.5" style="--i: 2">
+        <nav class="quick" aria-label="Shortcuts" style="--i: 2">
             {
-                bands.map((b) => (
-                    <span class="mono inline-flex items-center gap-2">
-                        <span
-                            class="size-5 border border-sumi/20"
-                            style={{ background: b.bg }}
-                        />
-                        {b.swatch}
-                    </span>
+                shortcuts.map((s) => (
+                    <a class="quick-link" href={s.href} {...newTab(s.href)}>
+                        <Icon name={s.icon} size={20} />
+                        {s.label}
+                        <NewTabNote href={s.href} />
+                    </a>
                 ))
             }
-        </div>
+        </nav>
     </div>
 </section>

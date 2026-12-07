@@ -1,0 +1,46 @@
+---
+// Sumi footer that closes every page, with the five band colours along
+// the bottom edge. The landing already shows the contact links right above
+// it, so there it links to the blog, the resume and back to the top.
+import Icon from "../Icon.astro";
+import NewTabNote from "./NewTabNote.astro";
+import { bands, contacts, newTab, profile } from "../../data/landing";
+import type { IconName } from "../../data/graphics";
+
+interface Props {
+    variant?: "home" | "page";
+}
+const { variant = "page" } = Astro.props;
+
+const links: { label: string; href: string; icon?: IconName; download?: boolean }[] =
+    variant === "home"
+        ? [
+              { label: "Blog", href: "/blog" },
+              { label: "Resume (PDF)", href: "/resume.pdf", download: true },
+              { label: "Back to top", href: "#top", icon: "arrowUp" },
+          ]
+        : contacts.map((c) => ({ label: c.label, href: c.href, icon: c.icon }));
+---
+
+<footer class="site-foot">
+    <div class="site-foot-in">
+        <div class="flex flex-col gap-2">
+            <span class="text-[28px] font-black tracking-[-0.02em]">{profile.name}</span>
+            <span class="mono text-kinari/72">{profile.role} · {profile.location}</span>
+        </div>
+        <nav aria-label={variant === "home" ? "More" : "Elsewhere"} class="flex flex-wrap gap-x-7 gap-y-2">
+            {
+                links.map((l) => (
+                    <a class="site-foot-link" href={l.href} download={l.download ? "" : undefined} {...newTab(l.href)}>
+                        {l.icon && <Icon name={l.icon} size={20} />}
+                        {l.label}
+                        <NewTabNote href={l.href} />
+                    </a>
+                ))
+            }
+        </nav>
+    </div>
+    <div class="site-foot-strip" aria-hidden="true">
+        {bands.map((b) => <span style={{ background: b.bg }} />)}
+    </div>
+</footer>

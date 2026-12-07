@@ -1,0 +1,189 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import SiteHeader from "../../components/site/SiteHeader.astro";
+import SiteFooter from "../../components/site/SiteFooter.astro";
+import Palette from "../../components/landing/Palette.astro";
+import { dayMonth, getPosts, readingMinutes } from "../../utils/blog";
+import { profile } from "../../data/landing";
+
+const posts = await getPosts();
+const intro = "Dev notes, architecture and how-tos, and write-ups of the projects I build.";
+
+// Tags with how many posts use each, most used first.
+const tagCounts = new Map<string, number>();
+for (const p of posts) for (const t of p.data.tags) tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
+const tags = [...tagCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+// Posts grouped by year, newest year first.
+const years = new Map<number, typeof posts>();
+for (const p of posts) {
+    const y = p.data.date.getUTCFullYear();
+    years.set(y, [...(years.get(y) ?? []), p]);
+}
+const plural = (n: number) => `${n} ${n === 1 ? "post" : "posts"}`;
+---
+
+<Layout title={`Blog | ${profile.name}`} description={intro}>
+    <SiteHeader current="blog" />
+    <main class="plate blog-plate flex-1">
+        <div class="flex flex-col gap-5">
+            <Palette
+                swatches={[
+                    { color: "var(--color-kinari)", flex: 3, outline: "rgb(28 28 28 / 0.3)" },
+                    { color: "var(--color-moegi)", flex: 2 },
+                    { color: "var(--color-sumi)", flex: 1 },
+                ]}
+                names="Kinari · Moegi · Sumi"
+                namesClass="text-ink-muted"
+            />
+            <h1 class="plate-title">Blog</h1>
+            <p class="m-0 max-w-[40ch] text-base leading-[1.6] text-ink-muted">{intro}</p>
+            {
+                posts.length > 0 && (
+                    <>
+                        <form role="search" class="blog-search" data-search-form>
+                            <label for="q" class="mono text-ink-muted">Search posts</label>
+                            <span class="blog-field">
+                                <Icon name="magnifier" size={20} />
+                                <input id="q" type="search" placeholder="Title, topic or tag" autocomplete="off" data-search />
+                                <kbd class="mono" aria-hidden="true">/</kbd>
+                            </span>
+                        </form>
+                        <div role="group" aria-label="Filter by tag" class="flex flex-wrap gap-2">
+                            <button class="chip" type="button" aria-pressed="true" data-tag="">
+                                All <span>{posts.length}</span>
+                            </button>
+                            {tags.map(([t, n]) => (
+                                <button class="chip" type="button" aria-pressed="false" data-tag={t}>
+                                    {t} <span>{n}</span>
+                                </button>
+                            ))}
+                        </div>
+                    </>
+                )
+            }
+        </div>
+
+        {
+            posts.length === 0 ? (
+                <div class="blog-empty">
+                    <span class="empty-swatch" aria-hidden="true"><span /></span>
+                    <div class="flex flex-col gap-3.5">
+                        <h2>No posts yet</h2>
+                        <p>The first dev notes and project write-ups are on the way. Until then, the projects show what I build.</p>
+                        <div class="btn-row">
+                            <a class="btn btn-primary" href="/#projects">See my projects<Icon name="arrowRight" size={18} /></a>
+                            <a class="btn btn-outline" href="/">Back to the home page</a>
+                        </div>
+                    </div>
+                </div>
+            ) : (
+                <div>
+                    <p class="blog-result mono" aria-live="polite">
+                        <span data-count>Showing {plural(posts.length)}</span>
+                        <span>Newest first</span>
+                    </p>
+                    {[...years].map(([year, list]) => (
+                        <section class="blog-year-group" data-year>
+                            <div class="blog-year">
+                                <h2 class="mono m-0 text-sm">{year}</h2>
+                                <span class="mono text-ink-muted">{plural(list.length)}</span>
+                            </div>
+                            {list.map((p) => (
+                                <a
+                                    class:list={["post-row", { lead: p === posts[0] }]}
+                                    href={`/blog/${p.id}/`}
+                                    data-post
+                                    data-tags={p.data.tags.join("|")}
+                                    data-text={[p.data.title, p.data.description, ...p.data.tags].join(" ").toLowerCase()}
+                                >
+                                    <span class="post-meta mono">
+                                        <time datetime={p.data.date.toISOString()}>{dayMonth(p.data.date)}</time>
+                                        <span>{readingMinutes(p.body)} min read</span>
+                                    </span>
+                                    <span class="flex min-w-0 flex-col gap-2.5">
+                                        <span class="post-name">{p.data.title}</span>
+                                        <span class="post-desc">{p.data.description}</span>
+                                        {p.data.tags.length > 0 && (
+                                            <span class="flex flex-wrap gap-1.5">
+                                                {p.data.tags.map((t) => <span class="tag">{t}</span>)}
+                                            </span>
+                                        )}
+                                    </span>
+                                    <Icon name="arrowUpRight" size={28} class="arw post-arw" />
+                                </a>
+                            ))}
+                        </section>
+                    ))}
+                    <div class="blog-empty" data-no-results hidden>
+                        <span class="empty-swatch" aria-hidden="true"><span /></span>
+                        <div class="flex flex-col gap-3.5">
+                            <h2>Nothing matches <span data-term /></h2>
+                            <p>Try a shorter word, check the spelling, or pick a tag instead.</p>
+                            <div class="btn-row">
+                                <button class="btn btn-outline" type="button" data-clear>Clear search</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )
+        }
+    </main>
+    <SiteFooter />
+</Layout>
+
+<script>
+    // Search and tag filter run in the browser over the posts already on the page.
+    const input = document.querySelector<HTMLInputElement>("[data-search]");
+    if (input) {
+        const rows = [...document.querySelectorAll<HTMLElement>("[data-post]")];
+        const groups = [...document.querySelectorAll<HTMLElement>("[data-year]")];
+        const chips = [...document.querySelectorAll<HTMLButtonElement>("[data-tag]")];
+        const count = document.querySelector<HTMLElement>("[data-count]")!;
+        const empty = document.querySelector<HTMLElement>("[data-no-results]")!;
+        const term = document.querySelector<HTMLElement>("[data-term]")!;
+        let tag = "";
+
+        const apply = () => {
+            const q = input.value.trim().toLowerCase();
+            let shown = 0;
+            for (const r of rows) {
+                const ok =
+                    (!tag || r.dataset.tags!.split("|").includes(tag)) &&
+                    (!q || q.split(/\s+/).every((w) => r.dataset.text!.includes(w)));
+                r.hidden = !ok;
+                if (ok) shown++;
+            }
+            for (const g of groups) g.hidden = !g.querySelector("[data-post]:not([hidden])");
+            const what = shown === 1 ? "post" : "posts";
+            const label = [q && `for “${input.value.trim()}”`, tag && `tagged ${tag}`].filter(Boolean).join(" ");
+            count.textContent = `Showing ${shown} ${what}${label ? ` ${label}` : ""}`;
+            term.textContent = q ? `“${input.value.trim()}”` : tag ? `the tag ${tag}` : "";
+            empty.hidden = shown > 0;
+        };
+
+        input.addEventListener("input", apply);
+        document.querySelector("[data-search-form]")!.addEventListener("submit", (e) => e.preventDefault());
+        for (const c of chips)
+            c.addEventListener("click", () => {
+                tag = c.dataset.tag!;
+                for (const o of chips) o.setAttribute("aria-pressed", String(o === c));
+                apply();
+            });
+        document.querySelector("[data-clear]")!.addEventListener("click", () => {
+            input.value = "";
+            tag = "";
+            for (const o of chips) o.setAttribute("aria-pressed", String(o.dataset.tag === ""));
+            apply();
+            input.focus();
+        });
+        // "/" jumps to the search box, unless you're already typing somewhere.
+        document.addEventListener("keydown", (e) => {
+            const t = e.target as HTMLElement;
+            if (e.key !== "/" || t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+            e.preventDefault();
+            input.focus();
+        });
+    }
+</script>

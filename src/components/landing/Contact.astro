@@ -1,7 +1,11 @@
 ---
 import Icon from "../Icon.astro";
 import Palette from "./Palette.astro";
-import { contacts } from "../../data/landing";
+import NewTabNote from "../site/NewTabNote.astro";
+import { contacts, newTab } from "../../data/landing";
+
+// Long addresses wrap before the @ on phones, never mid-word.
+const breakAt = (v: string) => v.split("@");
 ---
 
 <section id="contact" class="plate bg-seashell text-black">
@@ -20,14 +24,20 @@ import { contacts } from "../../data/landing";
     <div>
         {
             contacts.map((c) => (
-                <a class="ct" href={c.href}>
+                <a class="ct" href={c.href} {...newTab(c.href)}>
                     <span class="flex items-center gap-5">
                         <Icon name={c.icon} size={28} />
                         <span class="flex min-w-0 flex-col gap-1">
                             <span class="mono text-ink-warm">{c.label}</span>
                             <span class="v leading-[1.1] font-black tracking-[-0.03em]">
-                                {c.value}
+                                {breakAt(c.value).map((part, i) => (
+                                    <>
+                                        {i > 0 && <wbr />}
+                                        {i > 0 ? `@${part}` : part}
+                                    </>
+                                ))}
                             </span>
+                            <NewTabNote href={c.href} />
                         </span>
                     </span>
                     <Icon name="arrowUpRight" size={36} class="arw" />
