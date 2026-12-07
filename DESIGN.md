@@ -1,0 +1,141 @@
+# Design
+
+The visual system of tivecs.my.id, called **Swatch book**. It was taken from the shipped landing page, where five colour bands work like a swatch book and also serve as the navigation.
+
+The design reference is the Swatch book design system artifact: https://claude.ai/artifact/Spy6V5D2HRDowd7VV5QZ5P. If this file and the artifact disagree, ask Zero which one is right.
+
+Everything under **Proposed** below is a guess for future pages (blog, all projects). It is not approved. Do not build it until Zero approves a design and gives a build command (see `CLAUDE.md`).
+
+## Content
+
+- Recruiters come first, freelance clients second.
+- Copy is plain and short, in the first person. Never invent bio, projects, dates or metrics. Use bracketed placeholders like `[PROJECT NAME]` until Zero supplies the real thing.
+- Colours are always called by their colorcombinations.org names: Sumi, Moegi, Kinari, Eosine Pink, Seashell Pink, Yellow Green, Black.
+
+## Colour
+
+Tokens live in `src/styles/global.css` under `@theme`, so each one is also a Tailwind colour (`bg-sumi`, `text-ink-muted`, and so on).
+
+| Token | Hex | Palette | Use |
+| --- | --- | --- | --- |
+| `sumi` | #1C1C1C | Moegi & Sumi | Main ink. Experience ground and band. |
+| `kinari` | #F8F4E9 | Moegi & Sumi | Page ground. Text on Sumi. |
+| `moegi` | #A7C957 | Moegi & Sumi | The one highlight: Resume band, selection, dates on Sumi. |
+| `eosine` | #F37F94 | Wada No. 276 | Projects ground and band. |
+| `seashell` | #FDD4BD | Wada No. 276 | Contact ground and band. |
+| `yellow-green` | #AFD472 | Wada No. 276 | Stack ground and band. |
+| `black` | #111314 | Wada No. 276 | Ink on the No. 276 grounds; contact rules. |
+| `ink-warm` | #4A3D36 | support | Mono labels and hover ink on Seashell Pink. |
+| `ink-moss` | #1F2A17 | support | Quiet text on Yellow Green. |
+| `ink-muted` | #4D4A44 | support | Body copy and captions on Kinari. |
+
+Alpha values used with these colours:
+
+| Use | Value |
+| --- | --- |
+| Secondary text on Sumi | Kinari at 72% (`rgb(248 244 233 / 0.72)`) |
+| Row rules on Kinari | Sumi at 12–18% |
+| Row rules on Sumi | Kinari at 12–18% |
+| Stack tile ground, and on hover | Sumi at 7%, and at 12% |
+| Project shot on hover | #2A2A2A |
+
+Each section owns one ground and a three-colour strip at 3 : 2 : 1:
+
+| Section | Ground | Text | Strip |
+| --- | --- | --- | --- |
+| Hero | Kinari | Sumi | the five band colours as chips |
+| Experience | Sumi | Kinari, Moegi accents | Sumi · Moegi · Kinari |
+| Projects | Eosine Pink | Black | Eosine Pink · Seashell Pink · Black |
+| Stack | Yellow Green | Black, Ink moss | Yellow Green · Black · Kinari |
+| Contact | Seashell Pink | Black, Ink warm | Seashell Pink · Eosine Pink · Moegi |
+
+Contrast rules:
+
+- Every text pair in use passes WCAG 4.5:1. Sumi on Kinari is 15.5:1, Moegi on Sumi 9.0:1, Black on Eosine Pink 7.3:1, Ink muted on Kinari 8.0:1.
+- Never put Moegi (1.7:1) or Eosine Pink (2.3:1) text on Kinari. On Kinari they are fills only.
+
+Retired: `foreground`, `cta-primary`, `cta-secondary`, `background` and the Geist font. Do not bring them back.
+
+## Type
+
+- **Noto Sans JP** (`--font-tivecs`) for everything people read. Headings are always weight 900 with negative tracking.
+- **Noto Sans Mono** (`--font-mono`, `.mono`) only for small labels: hex codes, dates, captions, hints, tags. Never use it for body copy.
+- Both are self-hosted through `@fontsource-variable`, so the family names end in " Variable".
+
+| Style | Size | Weight | Line height | Tracking | Use |
+| --- | --- | --- | --- | --- | --- |
+| display | clamp(52px, 6.6vw, 104px) | 900 | 0.9 | −0.045em | Name in the hero |
+| section-title | clamp(40px, 4.4vw, 64px) | 900 | 1 | −0.04em | Plate headings |
+| band-label | clamp(28px, 3.2vw, 52px) | 900 | 1 | −0.02em | Vertical band labels; 22px horizontal on phones |
+| contact-value | clamp(20px, 5.4vw, 44px) | 900 | 1.1 | −0.03em | Big contact links |
+| lead | clamp(22px, 2.2vw, 32px) | 900 | — | −0.02em | Job title under the name |
+| item-title | 26px | 900 | — | −0.015em | Job rows |
+| card-title | 19–20px | 900 | — | −0.01em | Project and stack names |
+| sub-title | 18px | 900 | — | — | Story rows |
+| body | 17px | 500 | 1.65 | — | Hero intro, max 44ch |
+| body-small | 15–16px | 400 | 1.6 | — | Row notes, section intros |
+| mono-label | 12px mono | 700 | — | +0.02em | Captions, hints |
+| mono-date | 13–14px mono | 700 | — | +0.02em | Timeline dates |
+
+## Layout
+
+- Every section is a **plate**: a grid of `4fr | 8fr`, gap `clamp(24px, 4vw, 64px)`, padding `clamp(32px, 5vw, 80px)`. The left column is sticky at `top: 32px`.
+- Timeline rows use a 150px date column, then the rest, with a 24px gap.
+- The stack grid has 3 columns with an 8px gap (2 on phones). The project grid has 2 columns with a 24px gap and 16:10 shots.
+- Spacing in use: 4, 8, 12, 14, 16, 20, 24, 26, 48, 64, 80px.
+- Corners are square everywhere. There are no shadows. Separation comes from colour grounds and rules: 1px at 12–18% ink, or 2px solid.
+- Focus is a 3px `currentColor` outline, offset −6px inside bands and rows.
+- Breakpoint is 900px. Below it, plates stack, bands become 56px rows with horizontal labels, palette names and strips hide, and the stack grid drops to 2 columns.
+
+## Icons
+
+- Phosphor icons in **bold** weight, inlined as SVG with `fill="currentColor"`, from `src/data/graphics.ts`. Mark them `aria-hidden="true"` when a label sits beside them.
+- Sizes: 16 for group labels, 22 for bands, 28 for contact rows, 36 for the link arrow.
+- Tech logos come from Simple Icons and Devicon, at 40px in one ink colour. They always sit next to their name, because recruiters may not know a logo.
+
+## Components (live)
+
+- **Band nav**: the five bands in a fixed order: Experience (Sumi), Projects (Eosine Pink), Stack (Yellow Green), Contact Me (Seashell Pink), Resume (Moegi). Each has a 22px icon, a mono hint and a vertical label. Hover or focus grows a band to `flex-grow: 2.8`.
+- **Section header**: a 110px strip in the section's colours at 3:2:1, then a mono caption, the section title and an intro.
+- **Timeline row**: job rows (26px title, 26px padding) and story rows (18px title, 16px padding), split by a 2px Moegi rule.
+- **Project card**: a 16:10 shot, the name and a mono stack · year line. On hover the shot darkens and the name gets an underline.
+- **Stack tile**: a logo and a name on a 7% ink tint, 16px padding.
+- **Contact row**: a 2px Black rule, icon, mono label, big value and an arrow. On hover the ink turns warm and the arrow nudges.
+- **Palette chip**: a 20px swatch with its mono name.
+
+## Motion
+
+Motion is CSS only, with no library. Everything is visible by default, and motion is added only inside `prefers-reduced-motion: no-preference`.
+
+| Moment | Timing |
+| --- | --- |
+| Easing | `--ease-out-expo`: `cubic-bezier(0.16, 1, 0.3, 1)` |
+| Band lay-down on load | 0.75s clip-path wipe up, 70ms apart. On phones it wipes right in 0.6s, 50ms apart. |
+| Name settle | 0.7s rise of 14px plus fade, 90ms apart, after 300ms |
+| Band grow | 0.6s |
+| Hint and arrow | 0.3s, arrow moves 4px up and right |
+| Colour hovers | 0.2–0.25s |
+| Section strip draw | Scroll-linked `scaleX` from the left, inside `@supports (animation-timeline: view())` |
+
+With reduced motion, colour and focus feedback stay; band growth, arrow nudges, the load sequence and smooth scroll are dropped. Each page gets one authored moment, the lay-down on load. Everything else is small feedback.
+
+## Proposed (not approved, do not build)
+
+These are pieces for future pages, built only from the tokens above:
+
+- Sub-page header
+- Buttons: primary is Sumi and turns Moegi on hover; outline is 2px; text link has a Moegi underline; all 48px tall and square
+- Tags and filter chips (mono, 28–36px tall)
+- Project list row
+- Blog post row
+- Article text: 18px/1.75 body, max 68ch, on a lighter paper (#FFFDF7)
+- Previous and next links
+- Footer with a five-colour strip
+- Empty state
+
+See the design system artifact for previews.
+
+Open questions for Zero:
+
+- Which colour should the blog use? It has no band.
+- Which filter categories should the all-projects page have?
