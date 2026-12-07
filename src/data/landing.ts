@@ -43,8 +43,8 @@ export const jobs = [
   {
     when: "2023",
     title: "Fullstack Developer Intern, Telkom Witel Solo",
-    note: "Intern project: AMDA. [What AMDA does]",
-    stack: "[AMDA STACK]",
+    note: "Built AMDA, an app for tracking repair work on mass network outages: each job's progress, its before, during and after photo evidence, and the materials used, which roll up into a bill of quantities exported to Excel.",
+    stack: "React · NestJS · PostgreSQL",
   },
 ];
 
