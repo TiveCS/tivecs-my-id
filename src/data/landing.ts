@@ -8,7 +8,7 @@ export const profile = {
   role: "Software Engineer",
   summary:
     "I build products to be as easy to use as possible, by looking at them from the user's side first.",
-  location: "[CITY, COUNTRY]",
+  location: "Bandung, Indonesia",
   paletteCredit: "Moegi & Sumi · Wada No. 276",
 };
 
@@ -36,7 +36,7 @@ export const bands: Band[] = [
 export const jobs = [
   {
     when: "Feb 2025 – now",
-    title: "Software Engineer, [COMPANY]",
+    title: "Software Engineer, PT. LEN Industri",
     note: "Building with C# and Blazor. Joined with zero C# knowledge and learned it on the job.",
     stack: "C# · .NET · Blazor",
   },
@@ -45,7 +45,7 @@ export const jobs = [
 export const story = [
   { when: "2023", title: "React and Next.js", note: "[What you built or learned]" },
   { when: "2022", title: "Switched to web development", note: "Back ends with NestJS." },
-  { when: "2020", title: "College", note: "[UNIVERSITY], if you want it shown." },
+  { when: "2020", title: "College", note: "Telkom University, Rekayasa Perangkat Lunak (bachelor's)." },
   { when: "2018", title: "Java", note: "Wrote Java to extend what Minecraft could do." },
   { when: "~2016–17", title: "First lines of code", note: "Skript, a Minecraft scripting plugin, in 8th grade." },
 ];
@@ -65,7 +65,6 @@ export const stackGroups: { label: string; icon: IconName; items: string[] }[] =
 
 export const contacts: { label: string; value: string; href: string; icon: IconName }[] = [
   { label: "GitHub", value: "github.com/TiveCS", href: "https://github.com/TiveCS", icon: "github" },
-  // [LINKEDIN URL] not provided yet.
-  { label: "LinkedIn", value: "Ahmad Fathan Hanif", href: "#linkedin", icon: "linkedin" },
+  { label: "LinkedIn", value: "Ahmad Fathan Hanif", href: "https://www.linkedin.com/in/ahmad-fathan-hanif/", icon: "linkedin" },
   { label: "Email", value: "ahmadfathanhanif@gmail.com", href: "mailto:ahmadfathanhanif@gmail.com", icon: "envelope" },
 ];
