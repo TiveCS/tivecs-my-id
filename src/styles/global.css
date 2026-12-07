@@ -1,6 +1,5 @@
 @import "@fontsource-variable/noto-sans-jp";
 @import "@fontsource-variable/noto-sans-mono";
-@import "@fontsource-variable/geist";
 @import "tailwindcss";
 
 /* Color pallete candidate 1
@@ -18,12 +17,7 @@
 
 @theme {
     --font-tivecs: "Noto Sans JP Variable", "Noto Sans JP", sans-serif;
-    --font-geist: "Geist Variable", "Geist", sans-serif;
     --font-mono: "Noto Sans Mono Variable", "Noto Sans Mono", ui-monospace, monospace;
-    --color-foreground: #f8f4e9;
-    --color-cta-primary: #a7c957;
-    --color-cta-secondary: #f37f94;
-    --color-background: #1c1c1c;
 
     /* Landing palette, named after colorcombinations.org */
     --color-sumi: #1c1c1c;
@@ -35,6 +29,7 @@
     --color-yellow-green: #afd472;
     --color-ink-warm: #4a3d36;
     --color-ink-moss: #1f2a17;
+    --color-ink-muted: #4d4a44;
 
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
