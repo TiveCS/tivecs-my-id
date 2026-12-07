@@ -12,6 +12,17 @@ export const profile = {
   paletteCredit: "Moegi & Sumi · Wada No. 276",
 };
 
+// Search and link-preview text. The description ends with profile.summary,
+// so editing the summary above updates the hero and search results together.
+export const seo = {
+  title: `${profile.name} | ${profile.role}`,
+  description: `${profile.role} in ${profile.location}, building with C#, .NET and Blazor. ${profile.summary}`,
+  siteName: profile.name,
+  alternateName: "TiveCS",
+  image: "/og-image.png",
+  imageAlt: `${profile.name}, ${profile.role}, tivecs.my.id`,
+};
+
 export type Band = {
   href: string;
   label: string;
