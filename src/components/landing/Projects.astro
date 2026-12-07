@@ -1,0 +1,31 @@
+---
+import Palette from "./Palette.astro";
+import { projects } from "../../data/landing";
+---
+
+<section id="projects" class="plate bg-eosine text-black">
+    <div class="flex flex-col gap-5">
+        <Palette
+            swatches={[
+                { color: "var(--color-eosine)", flex: 3, outline: "rgb(17 19 20 / 0.3)" },
+                { color: "var(--color-seashell)", flex: 2 },
+                { color: "var(--color-black)", flex: 1 },
+            ]}
+            names="No. 276 · Eosine Pink · Seashell Pink · Black"
+        />
+        <h2 class="plate-title">Projects</h2>
+    </div>
+    <div class="grid grid-cols-2 gap-6">
+        {
+            projects.map((p) => (
+                <a class="project flex flex-col gap-2.5" href={p.href}>
+                    <span class="shot flex aspect-[16/10] items-center justify-center bg-sumi text-[13px] font-bold text-kinari/75">
+                        [SCREENSHOT]
+                    </span>
+                    <span class="name text-xl font-black">{p.name}</span>
+                    <span class="mono">{p.meta}</span>
+                </a>
+            ))
+        }
+    </div>
+</section>

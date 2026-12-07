@@ -1,4 +1,5 @@
 @import "@fontsource-variable/noto-sans-jp";
+@import "@fontsource-variable/noto-sans-mono";
 @import "@fontsource-variable/geist";
 @import "tailwindcss";
 
@@ -16,10 +17,360 @@
 */
 
 @theme {
-    --font-tivecs: "Noto Sans JP", sans-serif;
-    --font-geist: "Geist", sans-serif;
+    --font-tivecs: "Noto Sans JP Variable", "Noto Sans JP", sans-serif;
+    --font-geist: "Geist Variable", "Geist", sans-serif;
+    --font-mono: "Noto Sans Mono Variable", "Noto Sans Mono", ui-monospace, monospace;
     --color-foreground: #f8f4e9;
     --color-cta-primary: #a7c957;
     --color-cta-secondary: #f37f94;
     --color-background: #1c1c1c;
+
+    /* Landing palette, named after colorcombinations.org */
+    --color-sumi: #1c1c1c;
+    --color-kinari: #f8f4e9;
+    --color-moegi: #a7c957;
+    --color-black: #111314;
+    --color-eosine: #f37f94;
+    --color-seashell: #fdd4bd;
+    --color-yellow-green: #afd472;
+    --color-ink-warm: #4a3d36;
+    --color-ink-moss: #1f2a17;
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+    html {
+        scrollbar-color: var(--color-sumi) var(--color-kinari);
+        -webkit-text-size-adjust: 100%;
+    }
+    ::selection {
+        background: var(--color-moegi);
+        color: var(--color-sumi);
+    }
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+    a:focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: -6px;
+    }
+}
+
+@layer components {
+    .mono {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+    }
+
+    /* ── Hero: colour bands that double as navigation ── */
+    .hero {
+        display: flex;
+        min-height: min(100vh, 900px);
+        min-height: min(100svh, 900px);
+    }
+    .bands {
+        display: flex;
+        flex: 0 0 50%;
+    }
+    .band {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 24px 14px;
+        transition: flex-grow 0.6s var(--ease-out-expo);
+    }
+    .band:hover,
+    .band:focus-visible {
+        flex-grow: 2.8;
+    }
+    .band-label {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        font-size: clamp(28px, 3.2vw, 52px);
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        line-height: 1;
+    }
+    .band-hint {
+        opacity: 0.8;
+        transition: opacity 0.3s;
+    }
+    .band:hover .band-hint,
+    .band:focus-visible .band-hint {
+        opacity: 1;
+    }
+    .band-foot {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    /* ── Section plates ── */
+    .plate {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        gap: clamp(24px, 4vw, 64px);
+        padding: clamp(32px, 5vw, 80px);
+    }
+    .plate > :first-child {
+        position: sticky;
+        top: 32px;
+        align-self: start;
+    }
+    .plate-title {
+        margin: 0;
+        font-size: clamp(40px, 4.4vw, 64px);
+        line-height: 1;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+    }
+    .row {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .stack {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .stack li {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px;
+        background: rgb(28 28 28 / 0.07);
+        transition: background-color 0.2s;
+    }
+    .stack li:hover {
+        background: rgb(28 28 28 / 0.12);
+    }
+    .stack svg {
+        flex-shrink: 0;
+    }
+    .stack li > span {
+        font-size: 19px;
+        font-weight: 900;
+        letter-spacing: -0.01em;
+    }
+
+    .project .shot {
+        transition: background-color 0.25s;
+    }
+    .project:hover .shot {
+        background: #2a2a2a;
+    }
+    .project .name {
+        text-decoration: underline;
+        text-decoration-color: transparent;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
+        transition: text-decoration-color 0.2s;
+    }
+    .project:hover .name {
+        text-decoration-color: currentColor;
+    }
+
+    .ct {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 26px 0;
+        border-top: 2px solid var(--color-black);
+        transition: color 0.2s;
+    }
+    .ct:hover {
+        color: var(--color-ink-warm);
+    }
+    .ct svg {
+        flex-shrink: 0;
+    }
+    .ct > span {
+        min-width: 0;
+    }
+    .ct .v {
+        font-size: clamp(20px, 5.4vw, 44px);
+        overflow-wrap: anywhere;
+    }
+    .arw {
+        transition: transform 0.3s var(--ease-out-expo);
+    }
+    .ct:hover .arw,
+    .ct:focus-visible .arw {
+        transform: translate(4px, -4px);
+    }
+
+    /* ── Phone ── */
+    @media (max-width: 900px) {
+        .pal {
+            display: none !important;
+        }
+        .hero {
+            flex-direction: column;
+            min-height: 0;
+        }
+        .hero-copy {
+            justify-content: flex-start !important;
+            gap: 20px !important;
+        }
+        .row {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 6px;
+        }
+        .stack {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .stack li {
+            padding: 12px;
+            gap: 10px;
+        }
+        .stack li > span {
+            font-size: 16px;
+        }
+        .stack svg {
+            width: 30px;
+            height: 30px;
+        }
+        .bands {
+            flex-basis: auto;
+            flex-direction: column;
+        }
+        .band,
+        .band:hover,
+        .band:focus-visible {
+            flex: none;
+            flex-direction: row;
+            justify-content: flex-start;
+            gap: 14px;
+            align-items: center;
+            padding: 16px 20px;
+            min-height: 56px;
+        }
+        .band-label {
+            writing-mode: horizontal-tb;
+            transform: none;
+            font-size: 22px;
+        }
+        .band-foot {
+            flex-direction: row-reverse;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+        }
+        .plate {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .plate > :first-child {
+            position: static;
+        }
+    }
+}
+
+/* ── Motion ──
+   One authored moment: on load the five colour bands are laid down like
+   swatches, one after another, then the name settles in. Section swatch
+   strips draw out as they scroll into view. Everything is visible by
+   default and only animates when the visitor allows motion. */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    @keyframes band-in {
+        from {
+            clip-path: inset(100% 0 0 0);
+        }
+        to {
+            clip-path: inset(0 0 0 0);
+        }
+    }
+    @keyframes band-in-row {
+        from {
+            clip-path: inset(0 100% 0 0);
+        }
+        to {
+            clip-path: inset(0 0 0 0);
+        }
+    }
+    @keyframes rise-in {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+        }
+    }
+
+    .band {
+        animation: band-in 0.75s var(--ease-out-expo) both;
+        animation-delay: calc(var(--i, 0) * 70ms);
+    }
+    .band > * {
+        animation: fade-in 0.4s ease-out both;
+        animation-delay: calc(var(--i, 0) * 70ms + 380ms);
+    }
+    .hero-copy > * {
+        animation: rise-in 0.7s var(--ease-out-expo) both;
+        animation-delay: calc(var(--i, 0) * 90ms + 300ms);
+    }
+
+    @media (max-width: 900px) {
+        .band {
+            animation-name: band-in-row;
+            animation-duration: 0.6s;
+            animation-delay: calc(var(--i, 0) * 50ms);
+        }
+        .band > * {
+            animation-delay: calc(var(--i, 0) * 50ms + 250ms);
+        }
+    }
+
+    @supports (animation-timeline: view()) {
+        @keyframes swatch-draw {
+            from {
+                transform: scaleX(0);
+            }
+        }
+        .swatch-strip > span {
+            transform-origin: left;
+            animation: swatch-draw linear both;
+            animation-timeline: view();
+        }
+        .swatch-strip > span:nth-child(1) {
+            animation-range: entry 10% cover 30%;
+        }
+        .swatch-strip > span:nth-child(2) {
+            animation-range: entry 30% cover 35%;
+        }
+        .swatch-strip > span:nth-child(3) {
+            animation-range: entry 50% cover 40%;
+        }
+    }
+}
+
+/* Reduced motion keeps colour and focus feedback but drops movement. */
+@media (prefers-reduced-motion: reduce) {
+    .band,
+    .arw {
+        transition: none;
+    }
 }

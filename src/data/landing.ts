@@ -1,0 +1,71 @@
+import type { IconName } from "./graphics";
+
+// Content for the landing page. Square-bracket values are placeholders
+// from the approved design that still need Zero's real content.
+
+export const profile = {
+  name: "Ahmad Fathan Hanif",
+  role: "Software Engineer",
+  summary:
+    "I build products to be as easy to use as possible, by looking at them from the user's side first.",
+  location: "[CITY, COUNTRY]",
+  paletteCredit: "Moegi & Sumi · Wada No. 276",
+};
+
+export type Band = {
+  href: string;
+  label: string;
+  hint: string;
+  icon: IconName;
+  swatch: string;
+  hex: string;
+  bg: string;
+  download?: boolean;
+};
+
+// Order chosen by Zero: Resume sits nearest the centre of attention.
+export const bands: Band[] = [
+  { href: "#experience", label: "Experience", hint: "Work & story", icon: "briefcase", swatch: "Sumi", hex: "#1C1C1C", bg: "var(--color-sumi)" },
+  { href: "#projects", label: "Projects", hint: "Selected work", icon: "folder", swatch: "Eosine Pink", hex: "#F37F94", bg: "var(--color-eosine)" },
+  { href: "#stack", label: "Stack", hint: "Tools I use", icon: "stack", swatch: "Yellow Green", hex: "#AFD472", bg: "var(--color-yellow-green)" },
+  { href: "#contact", label: "Contact Me", hint: "GitHub, LinkedIn, Email", icon: "chat", swatch: "Seashell Pink", hex: "#FDD4BD", bg: "var(--color-seashell)" },
+  // [RESUME PDF] not provided yet: drop the file at public/resume.pdf.
+  { href: "/resume.pdf", label: "Resume", hint: "Download PDF", icon: "fileDown", swatch: "Moegi", hex: "#A7C957", bg: "var(--color-moegi)", download: true },
+];
+
+export const jobs = [
+  {
+    when: "Feb 2025 – now",
+    title: "Software Engineer, [COMPANY]",
+    note: "Building with C# and Blazor. Joined with zero C# knowledge and learned it on the job.",
+    stack: "C# · .NET · Blazor",
+  },
+];
+
+export const story = [
+  { when: "2023", title: "React and Next.js", note: "[What you built or learned]" },
+  { when: "2022", title: "Switched to web development", note: "Back ends with NestJS." },
+  { when: "2020", title: "College", note: "[UNIVERSITY], if you want it shown." },
+  { when: "2018", title: "Java", note: "Wrote Java to extend what Minecraft could do." },
+  { when: "~2016–17", title: "First lines of code", note: "Skript, a Minecraft scripting plugin, in 8th grade." },
+];
+
+export const projects = Array.from({ length: 4 }, () => ({
+  href: "#project",
+  name: "[PROJECT NAME]",
+  meta: "[STACK] · [YYYY]",
+}));
+
+export const stackGroups: { label: string; icon: IconName; items: string[] }[] = [
+  { label: "Languages", icon: "code", items: ["Java", "C#", "TypeScript", "Go"] },
+  { label: "Frameworks & runtimes", icon: "package", items: [".NET", "Blazor", "React", "Next.js", "NestJS", "Node.js", "Echo", "Tailwind CSS"] },
+  { label: "Databases", icon: "database", items: ["PostgreSQL", "MariaDB"] },
+  { label: "Tooling & cloud", icon: "wrench", items: ["Docker", "Playwright", "AWS"] },
+];
+
+export const contacts: { label: string; value: string; href: string; icon: IconName }[] = [
+  { label: "GitHub", value: "github.com/TiveCS", href: "https://github.com/TiveCS", icon: "github" },
+  // [LINKEDIN URL] not provided yet.
+  { label: "LinkedIn", value: "Ahmad Fathan Hanif", href: "#linkedin", icon: "linkedin" },
+  { label: "Email", value: "ahmadfathanhanif@gmail.com", href: "mailto:ahmadfathanhanif@gmail.com", icon: "envelope" },
+];
