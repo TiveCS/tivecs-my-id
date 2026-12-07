@@ -1,0 +1,62 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import SiteHeader from "../../components/site/SiteHeader.astro";
+import SiteFooter from "../../components/site/SiteFooter.astro";
+import Palette from "../../components/landing/Palette.astro";
+import { getProjects, hasCaseStudy } from "../../utils/projects";
+import { profile } from "../../data/landing";
+
+const projects = await getProjects();
+const count = `${projects.length} ${projects.length === 1 ? "project" : "projects"}`;
+---
+
+<Layout title={`Projects | ${profile.name}`} description={`Selected work by ${profile.name}: ${projects.map((p) => p.data.name).join(", ")}.`}>
+    <SiteHeader current="projects" />
+    <main class="plate projects-plate flex-1">
+        <div class="flex flex-col gap-5">
+            <Palette
+                swatches={[
+                    { color: "var(--color-eosine)", flex: 3 },
+                    { color: "var(--color-seashell)", flex: 2, outline: "rgb(28 28 28 / 0.3)" },
+                    { color: "var(--color-black)", flex: 1 },
+                ]}
+                names="No. 276 · Eosine Pink · Seashell Pink · Black"
+                namesClass="text-ink-warm"
+            />
+            <h1 class="plate-title">Projects</h1>
+            <p class="mono m-0 text-ink-warm">{count}</p>
+        </div>
+        <ol class="plist">
+            {
+                projects.map((p, i) => {
+                    const Row = hasCaseStudy(p) ? "a" : "div";
+                    return (
+                        <li id={p.id}>
+                            <Row class:list={["prow", { lead: i === 0, link: Row === "a" }]} href={Row === "a" ? `/projects/${p.id}/` : undefined}>
+                                <span class="mono yr">{p.data.period}</span>
+                                <span class="body">
+                                    <h2 class="n">{p.data.name}</h2>
+                                    {p.data.summary && <span class="desc">{p.data.summary}</span>}
+                                    {p.data.part && (
+                                        <span class="part">
+                                            <b class="mono">My part</b>
+                                            <span>{p.data.part}</span>
+                                        </span>
+                                    )}
+                                </span>
+                                <span class="spec mono">
+                                    {p.data.status && <span class="st">{p.data.status}</span>}
+                                    <span>{p.data.where}</span>
+                                    {p.data.stack.length > 0 && <span>{p.data.stack.join(" · ")}</span>}
+                                </span>
+                                {Row === "a" ? <Icon name="arrowUpRight" size={28} class="arw" /> : <span />}
+                            </Row>
+                        </li>
+                    );
+                })
+            }
+        </ol>
+    </main>
+    <SiteFooter />
+</Layout>

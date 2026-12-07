@@ -1,6 +1,12 @@
 ---
+import Icon from "../Icon.astro";
 import Palette from "./Palette.astro";
-import { projects } from "../../data/landing";
+import { getProjects, projectHref, projectMeta } from "../../utils/projects";
+
+// Featured projects as text-led cards: the first one spans the full width.
+// Any field left out of a project's file is simply not shown.
+const all = await getProjects();
+const featured = all.filter((p) => p.data.featured);
 ---
 
 <section id="projects" class="plate bg-eosine text-black">
@@ -15,17 +21,36 @@ import { projects } from "../../data/landing";
         />
         <h2 class="plate-title">Projects</h2>
     </div>
-    <div class="grid grid-cols-2 gap-6">
+    <div class="pc-grid">
         {
-            projects.map((p) => (
-                <a class="project flex flex-col gap-2.5" href={p.href}>
-                    <span class="shot flex aspect-[16/10] items-center justify-center bg-sumi text-[13px] font-bold text-kinari/75">
-                        [SCREENSHOT]
+            featured.map((p, i) => (
+                <a class:list={["pc", { wide: i === 0 }]} href={projectHref(p)}>
+                    <span class="pc-a">
+                        <span class="pc-top mono">
+                            {p.data.status && <span class="st">{p.data.status}</span>}
+                            <span>{projectMeta(p)}</span>
+                        </span>
+                        <span class="pn">{p.data.name}</span>
+                        {p.data.summary && <span class="pd">{p.data.summary}</span>}
                     </span>
-                    <span class="name text-xl font-black">{p.name}</span>
-                    <span class="mono">{p.meta}</span>
+                    {(p.data.part || p.data.stack.length > 0) && (
+                        <span class="pc-b">
+                            {p.data.part && (
+                                <span class="pp">
+                                    <b class="mono">My part</b>
+                                    <span>{p.data.part}</span>
+                                </span>
+                            )}
+                            {p.data.stack.length > 0 && <span class="mono pst">{p.data.stack.join(" · ")}</span>}
+                        </span>
+                    )}
+                    <Icon name="arrowUpRight" size={24} class="arw pc-arw" />
                 </a>
             ))
         }
+        <a class="pc-all" href="/projects/">
+            See all {all.length} projects
+            <Icon name="arrowRight" size={22} class="arw" />
+        </a>
     </div>
 </section>

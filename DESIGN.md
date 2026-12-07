@@ -100,8 +100,9 @@ Retired: `foreground`, `cta-primary`, `cta-secondary`, `background` and the Geis
 - **Band nav**: the five bands in a fixed order: Experience (Sumi), Projects (Eosine Pink), Stack (Yellow Green), Contact Me (Seashell Pink), Resume (Moegi). Each has a 22px icon, a mono hint and a vertical label. Hover or focus grows a band to `flex-grow: 2.8`.
 - **Section header**: a 110px strip in the section's colours at 3:2:1, then a mono caption, the section title and an intro.
 - **Timeline row**: job rows (26px title, 26px padding) and story rows (18px title, 16px padding), split by a 2px Moegi rule.
-- **Project card**: a 16:10 shot, the name and a mono stack · year line. On hover the shot darkens and the name gets an underline.
-- **Stack tile**: a logo and a name on a 7% ink tint, 16px padding.
+- **Project card** (text-led, no screenshots: the work is internal): a Seashell panel on the Eosine plate with a status badge (Black on Seashell), a mono where · when line, name, summary, "My part" and a mono stack line. The first featured project spans the full width with a 7:5 inner split. On hover the panel lightens toward Paper, the name gets an Eosine underline and the corner arrow nudges. A black "See all N projects" button links to /projects.
+- **Stack tile**: a logo and a name on a 7% ink tint, 16px padding, with a 12px mono "where used" label (Work, Internship, Capstone, Personal, Learning) under the name.
+- **Job entry**: the note, optional contribution bullets with Moegi markers, and a "Case study: X" or "Project: X" link per project, underlined in Moegi.
 - **Contact row**: a 2px Black rule, icon, mono label, big value and an arrow. On hover the ink turns warm and the arrow nudges.
 - **Palette chip**: a 20px swatch with its mono name.
 
@@ -138,10 +139,16 @@ Approved by Zero on 2026-12-07 and built:
 
 Motion added: a Moegi reading-progress bar tied to scroll on articles (only where `animation-timeline: scroll()` is supported and motion is allowed), and header tabs widen on hover on desktop.
 
-## Proposed (not approved, do not build)
+## Components (projects and case studies)
 
-- Project list row and the all-projects page.
+Approved by Zero on 2026-12-07 and built. Projects live in `src/content/projects/*.md`; empty fields are hidden, never shown as placeholders.
 
-Open questions for Zero:
+- **All projects page**: Seashell ground, Eosine · Seashell · Black strip, a count line. Rows: 110px period column, name (the first up to 48px), summary, "My part", then a 220px mono spec column (status badge, where, stack) and an arrow. A row links only when its case study is written; otherwise it is a plain row with an anchor (`/projects/#slug`). No filters.
+- **Case study**: an Eosine cover with the back link, title, lede and a Seashell spec sheet (Status with a Moegi dot, Role, Where, When, Team, Stack tags). Below, a Seashell plate with "On this page" (Eosine marker) and a Paper body. Optional note box, "I did" (Black) beside "The team did" (tint), the markdown body, and a delivery track (done = Black, now = Eosine with a "Now" badge, next = 20% Black). Markdown tables read as the decisions table: mono header, first column bold; on phones each row stacks with its column names. Related links: the experience entry and the next project.
 
-- Which filter categories should the all-projects page have?
+## Page transitions
+
+Cross-document view transitions (`@view-transition`), CSS only plus a small `pagereveal` script. Chrome, Edge and Safari animate; other browsers switch instantly.
+
+- **Swatch wipe**, 0.7s, `cubic-bezier(0.65, 0, 0.35, 1)`: only when moving between Home, Projects and Blog. The destination's colour (Sumi, Eosine Pink, Moegi) sweeps up, holds, and leaves upward; the page swaps underneath at 45%.
+- **Fade**, 0.2s: inside a section, on Back and Forward, on reload, and always under reduced motion.

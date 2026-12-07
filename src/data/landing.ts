@@ -6,6 +6,8 @@ import type { IconName } from "./graphics";
 export const profile = {
   name: "Ahmad Fathan Hanif",
   role: "Software Engineer",
+  // One line under the role: the kind of engineering, for recruiters.
+  focus: "Focused on backend systems, web applications, and maintainable software.",
   summary:
     "I build products to be as easy to use as possible, by looking at them from the user's side first.",
   location: "Bandung, Indonesia",
@@ -44,26 +46,40 @@ export const bands: Band[] = [
   { href: "/resume.pdf", label: "Resume", hint: "Download PDF", icon: "fileDown", swatch: "Moegi", hex: "#A7C957", bg: "var(--color-moegi)", download: true },
 ];
 
-export const jobs = [
+// `did` lists contributions you owned; leave it empty until you have them.
+// `projects` are file names in src/content/projects/ that this job links to.
+export const jobs: {
+  when: string;
+  title: string;
+  note: string;
+  did: string[];
+  stack: string;
+  projects: string[];
+}[] = [
   {
     when: "Feb 2025 – now",
     title: "Software Engineer, PT. LEN Industri",
-    note: "Building with C# and Blazor. Joined with zero C# knowledge and learned it on the job.",
+    note: "New modules, improvements and bug fixes for LEN's internal platform, built on request from each work unit and following its procedures.",
+    did: ["QA on another module of the platform: end-to-end tests with Playwright (ongoing)."],
     stack: "C# · .NET · Blazor",
+    projects: ["audit-module", "blazor-ui-component-library"],
   },
   {
     when: "2023",
     title: "Fullstack Developer Intern, Telkom Witel Solo",
     note: "Built AMDA, an app for tracking repair work on mass network outages: each job's progress, its before, during and after photo evidence, and the materials used, which roll up into a bill of quantities exported to Excel.",
+    did: [],
     stack: "React · NestJS · PostgreSQL",
+    projects: ["amda"],
   },
 ];
 
-export const story = [
+export const story: { when: string; title: string; note: string; project?: string }[] = [
   {
     when: "2024",
     title: "Graduated, with SIABDes TAXIon",
-    note: "Capstone: an accounting app for village-owned enterprises (BUMDes), following the SAK EMKM standard. Built with NestJS, Docker, Next.js and PostgreSQL.",
+    project: "siabdes-taxion",
+    note: "Capstone: an accounting app for village-owned enterprises (BUMDes), following the SAK EMKM standard. Built with NestJS, Next.js, Tailwind CSS, PostgreSQL, MinIO and Docker.",
   },
   { when: "2023", title: "React", note: "Learned React." },
   { when: "2022", title: "Switched to web development", note: "Back ends with NestJS." },
@@ -72,11 +88,27 @@ export const story = [
   { when: "~2016–17", title: "First lines of code", note: "Skript, a Minecraft scripting plugin, in 8th grade." },
 ];
 
-export const projects = Array.from({ length: 4 }, () => ({
-  href: "#project",
-  name: "[PROJECT NAME]",
-  meta: "[STACK] · [YYYY]",
-}));
+// Where each tool was used, shown under its name. Change a label here when
+// it changes, e.g. Go from "Learning" to "Personal" once that project exists.
+export const usedAt: Record<string, string> = {
+  Java: "Personal",
+  "C#": "Work",
+  TypeScript: "Internship · Capstone",
+  Go: "Learning",
+  ".NET": "Work",
+  Blazor: "Work",
+  React: "Internship · Capstone",
+  "Next.js": "Capstone",
+  NestJS: "Internship · Capstone",
+  "Node.js": "Internship · Capstone",
+  Echo: "Learning",
+  "Tailwind CSS": "Capstone",
+  PostgreSQL: "Internship · Capstone",
+  MariaDB: "Work",
+  Docker: "Work · Capstone",
+  Playwright: "Work",
+  AWS: "Learning",
+};
 
 export const stackGroups: { label: string; icon: IconName; items: string[] }[] = [
   { label: "Languages", icon: "code", items: ["Java", "C#", "TypeScript", "Go"] },

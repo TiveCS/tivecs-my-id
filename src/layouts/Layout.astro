@@ -18,6 +18,16 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Page transitions: a swatch wipe in the destination's colour when you move
+// between Home, Projects and Blog; a short fade for everything else.
+const path = Astro.url.pathname;
+const section = path === "/" ? "home" : /^\/projects(\/|$)/.test(path) ? "projects" : /^\/blog(\/|$)/.test(path) ? "blog" : null;
+const wipe = {
+    home: { bg: "var(--color-sumi)", ink: "var(--color-kinari)", label: "Sumi · Home" },
+    projects: { bg: "var(--color-eosine)", ink: "var(--color-black)", label: "Eosine Pink · Projects" },
+    blog: { bg: "var(--color-moegi)", ink: "var(--color-sumi)", label: "Moegi · Blog" },
+}[section ?? "home"];
 const image = new URL(seo.image, Astro.site);
 
 // Person data for search engines: who the site is about and which profiles are theirs.
@@ -67,8 +77,35 @@ const person = {
         <meta name="twitter:image:alt" content={seo.imageAlt} />
 
         <script type="application/ld+json" set:html={JSON.stringify(person)} />
+        <script is:inline>
+            // Picks the page transition before the new page is first shown.
+            // Wipe: between Home, Projects and Blog. Fade: within a section,
+            // on Back/Forward, on reload, and when reduced motion is on.
+            addEventListener("pagereveal", (e) => {
+                if (!e.viewTransition) return;
+                const sec = (u) => {
+                    const p = new URL(u).pathname;
+                    return p === "/" ? "home" : /^\/projects(\/|$)/.test(p) ? "projects" : /^\/blog(\/|$)/.test(p) ? "blog" : null;
+                };
+                const a = window.navigation && navigation.activation;
+                let type = "fade";
+                if (a && a.from && a.entry && a.navigationType === "push" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    const from = sec(a.from.url);
+                    const to = sec(a.entry.url);
+                    if (from && to && from !== to) type = "wipe";
+                }
+                e.viewTransition.types.add(type);
+            });
+        </script>
     </head>
     <body class="m-0 flex min-h-screen flex-col bg-kinari font-tivecs text-sumi antialiased">
+        {
+            section && (
+                <div class="vt-wipe" aria-hidden="true" style={{ background: wipe.bg, color: wipe.ink }}>
+                    <span class="mono">{wipe.label}</span>
+                </div>
+            )
+        }
         <slot />
     </body>
 </html>

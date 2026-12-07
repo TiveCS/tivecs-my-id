@@ -4,14 +4,16 @@
 import { bands } from "../../data/landing";
 
 interface Props {
-    current?: "blog";
+    current?: "blog" | "projects";
 }
 const { current } = Astro.props;
 
 const tabs = [
     ...bands.slice(0, 4).map((b, i) => ({
         label: b.label === "Contact Me" ? "Contact" : b.label,
-        href: `/${b.href}`,
+        // Projects has its own page; the other tabs jump to the landing's sections.
+        href: b.label === "Projects" ? "/projects/" : `/${b.href}`,
+        key: b.label === "Projects" ? "projects" : undefined,
         bg: b.bg,
         ink: i === 0 ? "var(--color-kinari)" : "var(--color-sumi)",
     })),
