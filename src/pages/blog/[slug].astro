@@ -1,0 +1,130 @@
+---
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import SiteHeader from "../../components/site/SiteHeader.astro";
+import SiteFooter from "../../components/site/SiteFooter.astro";
+import { fullDate, getPosts, readingMinutes, type Post } from "../../utils/blog";
+import { profile } from "../../data/landing";
+
+export async function getStaticPaths() {
+    const posts = await getPosts();
+    // Posts are newest first, so the next one in the list is older.
+    return posts.map((post, i) => ({
+        params: { slug: post.id },
+        props: { post, newer: posts[i - 1], older: posts[i + 1] },
+    }));
+}
+
+interface Props {
+    post: Post;
+    newer?: Post;
+    older?: Post;
+}
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+---
+
+<Layout
+    title={`${post.data.title} | ${profile.name}`}
+    description={post.data.description}
+    type="article"
+    published={post.data.date}
+>
+    <div class="read-progress" aria-hidden="true"><span></span></div>
+    <SiteHeader current="blog" />
+    <main class="plate flex-1">
+        <aside class="flex flex-col gap-5">
+            <a class="back-link" href="/blog/"><Icon name="arrowLeft" size={18} />All posts</a>
+            <dl class="post-facts mono">
+                <dt>Published</dt>
+                <dd><time datetime={post.data.date.toISOString()}>{fullDate(post.data.date)}</time></dd>
+                <dt>Reading</dt>
+                <dd>{readingMinutes(post.body)} min</dd>
+                {
+                    post.data.tags.length > 0 && (
+                        <>
+                            <dt>Tags</dt>
+                            <dd class="flex flex-wrap gap-1.5">
+                                {post.data.tags.map((t) => <span class="tag">{t}</span>)}
+                            </dd>
+                        </>
+                    )
+                }
+            </dl>
+            {
+                toc.length > 0 && (
+                    <nav class="toc-desk" aria-label="On this page">
+                        <span class="mono text-ink-muted">On this page</span>
+                        <ol class="toc">
+                            {toc.map((h) => <li><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>)}
+                        </ol>
+                    </nav>
+                )
+            }
+        </aside>
+
+        <article class="flex min-w-0 flex-col gap-8">
+            <header class="flex flex-col gap-5">
+                <h1 class="post-title">{post.data.title}</h1>
+                <p class="post-lead">{post.data.description}</p>
+            </header>
+            {
+                toc.length > 0 && (
+                    <details class="toc-mob">
+                        <summary class="mono">On this page</summary>
+                        <ol class="toc">
+                            {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+                        </ol>
+                    </details>
+                )
+            }
+            <div class="prose">
+                <Content />
+            </div>
+            {
+                (older || newer) && (
+                    <nav class="post-pn" aria-label="More posts">
+                        {older ? (
+                            <a href={`/blog/${older.id}/`}>
+                                <span class="mono flex items-center gap-1.5 text-ink-muted"><Icon name="arrowLeft" size={16} />Older</span>
+                                <span class="pn-name">{older.data.title}</span>
+                            </a>
+                        ) : <span />}
+                        {newer && (
+                            <a href={`/blog/${newer.id}/`} class="items-end text-right">
+                                <span class="mono flex items-center gap-1.5 text-ink-muted">Newer<Icon name="arrowRight" size={16} /></span>
+                                <span class="pn-name">{newer.data.title}</span>
+                            </a>
+                        )}
+                    </nav>
+                )
+            }
+        </article>
+    </main>
+    <SiteFooter />
+</Layout>
+
+<script>
+    // Marks the section you're reading in the "On this page" list.
+    const links = new Map(
+        [...document.querySelectorAll<HTMLAnchorElement>("[data-toc]")].map((a) => [a.dataset.toc!, a]),
+    );
+    if (links.size) {
+        const seen = new IntersectionObserver(
+            (entries) => {
+                for (const e of entries) {
+                    if (!e.isIntersecting) continue;
+                    for (const a of links.values()) a.removeAttribute("aria-current");
+                    links.get(e.target.id)?.setAttribute("aria-current", "true");
+                }
+            },
+            { rootMargin: "0px 0px -70% 0px" },
+        );
+        for (const id of links.keys()) {
+            const h = document.getElementById(id);
+            if (h) seen.observe(h);
+        }
+    }
+</script>

@@ -39,7 +39,7 @@ export const bands: Band[] = [
   { href: "#experience", label: "Experience", hint: "Work & story", icon: "briefcase", swatch: "Sumi", hex: "#1C1C1C", bg: "var(--color-sumi)" },
   { href: "#projects", label: "Projects", hint: "Selected work", icon: "folder", swatch: "Eosine Pink", hex: "#F37F94", bg: "var(--color-eosine)" },
   { href: "#stack", label: "Stack", hint: "Tools I use", icon: "stack", swatch: "Yellow Green", hex: "#AFD472", bg: "var(--color-yellow-green)" },
-  { href: "#contact", label: "Contact Me", hint: "GitHub, LinkedIn, Email", icon: "chat", swatch: "Seashell Pink", hex: "#FDD4BD", bg: "var(--color-seashell)" },
+  { href: "#contact", label: "Contact Me", hint: "Get in touch", icon: "chat", swatch: "Seashell Pink", hex: "#FDD4BD", bg: "var(--color-seashell)" },
   // [RESUME PDF] not provided yet: drop the file at public/resume.pdf.
   { href: "/resume.pdf", label: "Resume", hint: "Download PDF", icon: "fileDown", swatch: "Moegi", hex: "#A7C957", bg: "var(--color-moegi)", download: true },
 ];
@@ -90,3 +90,14 @@ export const contacts: { label: string; value: string; href: string; icon: IconN
   { label: "LinkedIn", value: "Ahmad Fathan Hanif", href: "https://www.linkedin.com/in/ahmad-fathan-hanif/", icon: "linkedin" },
   { label: "Email", value: "ahmadfathanhanif@gmail.com", href: "mailto:ahmadfathanhanif@gmail.com", icon: "envelope" },
 ];
+
+// Shortcuts under the hero copy: the blog first, then the contact links.
+export const shortcuts: { label: string; href: string; icon: IconName }[] = [
+  { label: "Blog", href: "/blog", icon: "book" },
+  ...contacts.map(({ label, href, icon }) => ({ label, href, icon })),
+];
+
+// Links that leave the site open in a new tab.
+export const isExternal = (href: string) => /^https?:\/\//.test(href);
+export const newTab = (href: string) =>
+  isExternal(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};

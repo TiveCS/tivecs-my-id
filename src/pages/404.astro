@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/site/SiteHeader.astro";
+import SiteFooter from "../components/site/SiteFooter.astro";
+import { profile } from "../data/landing";
+---
+
+<Layout
+    title={`Page not found | ${profile.name}`}
+    description="This page isn't in the book. The link may be old, or the page has moved."
+    noindex
+>
+    <SiteHeader />
+    <main class="nf flex-1">
+        <figure class="m-0 flex flex-col gap-3">
+            <div class="nf-swatch">
+                <span class="nf-hole" aria-hidden="true"></span>
+                <span class="nf-cap mono"><span>No. 404</span><span>#??????</span></span>
+            </div>
+            <figcaption class="mono text-ink-muted">Error 404 · page not found</figcaption>
+        </figure>
+        <div class="flex max-w-[720px] flex-col gap-5">
+            <h1 class="m-0 text-[clamp(48px,6.6vw,104px)] leading-[0.9] font-black tracking-[-0.045em] text-balance">
+                This page isn’t in the book
+            </h1>
+            <p class="m-0 max-w-[44ch] text-[17px] leading-[1.65] font-medium text-ink-muted">
+                The link may be old, or the page has moved. Every other page in the swatch book is still here.
+            </p>
+            <div class="btn-row mt-2">
+                <a class="btn btn-primary" href="/">Back to the home page</a>
+                <a class="btn btn-outline" href="/blog/">Read the blog</a>
+            </div>
+        </div>
+    </main>
+    <SiteFooter />
+</Layout>

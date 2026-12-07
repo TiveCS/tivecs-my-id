@@ -1,0 +1,8 @@
+---
+// Screen-reader note for links that open in a new tab.
+import { isExternal } from "../../data/landing";
+
+const { href } = Astro.props as { href: string };
+---
+
+{isExternal(href) && <span class="sr-only"> (opens in a new tab)</span>}

@@ -1,0 +1,45 @@
+---
+// Header for every page except the landing: the landing's colour bands
+// laid flat as tabs, plus a Blog tab on Kinari.
+import { bands } from "../../data/landing";
+
+interface Props {
+    current?: "blog";
+}
+const { current } = Astro.props;
+
+const tabs = [
+    ...bands.slice(0, 4).map((b, i) => ({
+        label: b.label === "Contact Me" ? "Contact" : b.label,
+        href: `/${b.href}`,
+        bg: b.bg,
+        ink: i === 0 ? "var(--color-kinari)" : "var(--color-sumi)",
+    })),
+    { label: "Blog", href: "/blog", bg: "var(--color-kinari)", ink: "var(--color-sumi)", key: "blog" },
+    { label: "Resume", href: "/resume.pdf", bg: "var(--color-moegi)", ink: "var(--color-sumi)", download: true },
+];
+---
+
+<header class="site-top">
+    <a class="site-home" href="/">
+        <i aria-hidden="true">
+            {bands.map((b) => <b style={{ background: b.bg }} />)}
+        </i>
+        Ahmad Fathan Hanif
+    </a>
+    <nav class="site-tabs" aria-label="Site">
+        {
+            tabs.map((t) => (
+                <a
+                    class="site-tab"
+                    href={t.href}
+                    download={t.download ? "" : undefined}
+                    aria-current={t.key && t.key === current ? "page" : undefined}
+                    style={{ background: t.bg, color: t.ink }}
+                >
+                    {t.label}
+                </a>
+            ))
+        }
+    </nav>
+</header>
