@@ -159,7 +159,7 @@ Approved by Zero on 2026-12-08 and built. Every spot a recruiter reads carries i
 
 ## Page transitions
 
-Cross-document view transitions (`@view-transition`), CSS only plus a small `pagereveal` script. Chrome, Edge and Safari 18.2+ animate natively (Safari without the Navigation API decides the wipe from the referrer). Browsers without page-to-page view transitions (Firefox, Zen, Samsung Internet) get a script fallback: the leaving page slides the destination colour up (0.3s), navigates, and the new page slides it away. Within a section those browsers switch instantly.
+Cross-document view transitions (`@view-transition`), CSS only plus a small `pagereveal` script. Chrome, Edge and Safari 18.2+ animate natively (Safari without the Navigation API decides the wipe from the referrer). Browsers without page-to-page view transitions (Firefox, Zen, Samsung Internet) get a script fallback: the leaving page slides the destination colour up (0.3s), navigates, and the new page slides it away. Within a section those browsers switch instantly. The wipe panel has an 8px Sumi leading edge (inset top shadow) so it stays visible when it slides over a section of the same colour, such as Projects pink over the landing's pink Projects plate.
 
 - **Swatch wipe**, 0.7s, `cubic-bezier(0.65, 0, 0.35, 1)`: only when moving between Home, Projects and Blog. The destination's colour (Sumi, Eosine Pink, Moegi) sweeps up, holds, and leaves upward; the page swaps underneath at 45%.
 - **Fade**, 0.2s: inside a section, on Back and Forward, on reload, and always under reduced motion.
