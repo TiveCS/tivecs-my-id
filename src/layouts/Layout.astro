@@ -23,11 +23,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 // between Home, Projects and Blog; a short fade for everything else.
 const path = Astro.url.pathname;
 const section = path === "/" ? "home" : /^\/projects(\/|$)/.test(path) ? "projects" : /^\/blog(\/|$)/.test(path) ? "blog" : null;
-const wipe = {
+const wipes = {
     home: { bg: "var(--color-sumi)", ink: "var(--color-kinari)", label: "Sumi · Home" },
     projects: { bg: "var(--color-eosine)", ink: "var(--color-black)", label: "Eosine Pink · Projects" },
     blog: { bg: "var(--color-moegi)", ink: "var(--color-sumi)", label: "Moegi · Blog" },
-}[section ?? "home"];
+};
+const wipe = wipes[section ?? "home"];
 const image = new URL(seo.image, Astro.site);
 
 // Person data for search engines: who the site is about and which profiles are theirs.
@@ -109,6 +110,66 @@ const person = {
                 }
                 e.viewTransition.types.add(type);
             });
+        </script>
+        <script is:inline define:vars={{ wipes }}>
+            // The same wipe for browsers without page-to-page view transitions
+            // (Firefox and Firefox-based browsers such as Zen, Samsung Internet,
+            // older Safari). The leaving page slides the destination colour up
+            // to cover itself, then navigates; the new page starts covered and
+            // slides the panel away.
+            if (!("CSSViewTransitionRule" in window)) {
+                const KEY = "vt-wipe-arrive";
+                const sec = (p) => (p === "/" ? "home" : /^\/projects(\/|$)/.test(p) ? "projects" : /^\/blog(\/|$)/.test(p) ? "blog" : null);
+                const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+                let arriving = false;
+                try {
+                    arriving = sessionStorage.getItem(KEY) === "1";
+                    sessionStorage.removeItem(KEY);
+                } catch {}
+                if (arriving && sec(location.pathname) && !calm()) document.documentElement.classList.add("vt-arrive");
+                addEventListener("animationend", (e) => {
+                    if (e.animationName === "vt-uncover") document.documentElement.classList.remove("vt-arrive");
+                });
+
+                // Coming Back to a page we left with the cover up: take it down.
+                addEventListener("pageshow", (e) => {
+                    if (e.persisted) document.querySelectorAll(".vt-leave").forEach((n) => n.remove());
+                });
+
+                addEventListener("click", (e) => {
+                    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || calm()) return;
+                    const link = e.target instanceof Element && e.target.closest("a[href]");
+                    if (!link || link.target || link.hasAttribute("download")) return;
+                    const url = new URL(link.href, location.href);
+                    if (url.origin !== location.origin) return;
+                    const from = sec(location.pathname);
+                    const to = sec(url.pathname);
+                    if (!from || !to || from === to) return;
+                    e.preventDefault();
+                    const w = wipes[to];
+                    const panel = document.createElement("div");
+                    panel.className = "vt-wipe vt-leave";
+                    panel.setAttribute("aria-hidden", "true");
+                    panel.style.background = w.bg;
+                    panel.style.color = w.ink;
+                    const label = document.createElement("span");
+                    label.className = "mono";
+                    label.textContent = w.label;
+                    panel.append(label);
+                    document.body.append(panel);
+                    let gone = false;
+                    const go = () => {
+                        if (gone) return;
+                        gone = true;
+                        try {
+                            sessionStorage.setItem(KEY, "1");
+                        } catch {}
+                        location.href = url.href;
+                    };
+                    panel.addEventListener("animationend", go, { once: true });
+                    setTimeout(go, 450);
+                });
+            }
         </script>
     </head>
     <body class="m-0 flex min-h-screen flex-col bg-kinari font-tivecs text-sumi antialiased">

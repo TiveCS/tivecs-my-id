@@ -1723,6 +1723,40 @@ html:active-view-transition-type(wipe)::view-transition-group(wipe) {
 html:active-view-transition-type(wipe)::view-transition-new(wipe) {
     animation: vt-wipe 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
+/* Fallback wipe for browsers without page-to-page view transitions
+   (set up in Layout.astro). Same timing as the wipe above: about 0.3s
+   to cover, a short hold, then the new page uncovers. */
+.vt-wipe.vt-leave,
+html.vt-arrive .vt-wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.vt-wipe.vt-leave {
+    animation: vt-cover 0.3s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+html.vt-arrive .vt-wipe {
+    animation: vt-uncover 0.35s cubic-bezier(0.65, 0, 0.35, 1) 0.07s both;
+}
+@keyframes vt-cover {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+@keyframes vt-uncover {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-100%);
+    }
+}
 @keyframes vt-hide {
     0%,
     44% {
