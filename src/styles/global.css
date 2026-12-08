@@ -1701,6 +1701,8 @@
 }
 .vt-wipe {
     display: none;
+    /* Dark leading edge so the wipe shows even over the same colour. */
+    box-shadow: inset 0 8px 0 var(--color-sumi);
 }
 html:active-view-transition-type(wipe) .vt-wipe {
     position: fixed;
