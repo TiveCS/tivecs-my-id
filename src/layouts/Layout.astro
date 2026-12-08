@@ -87,11 +87,24 @@ const person = {
                     const p = new URL(u).pathname;
                     return p === "/" ? "home" : /^\/projects(\/|$)/.test(p) ? "projects" : /^\/blog(\/|$)/.test(p) ? "blog" : null;
                 };
+                // Where we came from and how. Safari before 26.2 has no
+                // Navigation API, so it falls back to the referrer and the
+                // navigation timing type ("navigate" = a normal link click).
                 const a = window.navigation && navigation.activation;
+                let fromUrl = null;
+                let push = false;
+                if (a) {
+                    fromUrl = a.from && a.entry ? a.from.url : null;
+                    push = a.navigationType === "push";
+                } else {
+                    const nav = performance.getEntriesByType("navigation")[0];
+                    push = !!nav && nav.type === "navigate";
+                    fromUrl = document.referrer && new URL(document.referrer).origin === location.origin ? document.referrer : null;
+                }
                 let type = "fade";
-                if (a && a.from && a.entry && a.navigationType === "push" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                    const from = sec(a.from.url);
-                    const to = sec(a.entry.url);
+                if (fromUrl && push && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    const from = sec(fromUrl);
+                    const to = sec(location.href);
                     if (from && to && from !== to) type = "wipe";
                 }
                 e.viewTransition.types.add(type);
