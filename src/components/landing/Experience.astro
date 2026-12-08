@@ -1,7 +1,7 @@
 ---
 import Icon from "../Icon.astro";
 import Palette from "./Palette.astro";
-import { jobs, story } from "../../data/landing";
+import { jobs, lenTenure, story } from "../../data/landing";
 import { getProjects, hasCaseStudy, projectHref } from "../../utils/projects";
 
 // Each job links to its projects: the case study once it's written,
@@ -22,12 +22,10 @@ const links = (ids: string[]) =>
                 { color: "var(--color-moegi)", flex: 2 },
                 { color: "var(--color-kinari)", flex: 1 },
             ]}
-            names="Sumi · Moegi · Kinari"
-            namesClass="text-kinari/70"
         />
         <h2 class="plate-title">Experience</h2>
         <p class="m-0 text-base leading-relaxed text-kinari/72">
-            Work first. Below the line, how it started.
+            {lenTenure} as a Software Engineer, after an internship and a capstone team I led.
         </p>
     </div>
     <ol class="m-0 list-none p-0">

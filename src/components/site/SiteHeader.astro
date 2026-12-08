@@ -2,6 +2,7 @@
 // Header for every page except the landing: the landing's colour bands
 // laid flat as tabs, plus a Blog tab on Kinari.
 import { bands } from "../../data/landing";
+import { hasResume, resumeHref } from "../../utils/resume";
 
 interface Props {
     current?: "blog" | "projects";
@@ -18,7 +19,8 @@ const tabs = [
         ink: i === 0 ? "var(--color-kinari)" : "var(--color-sumi)",
     })),
     { label: "Blog", href: "/blog", bg: "var(--color-kinari)", ink: "var(--color-sumi)", key: "blog" },
-    { label: "Resume", href: "/resume.pdf", bg: "var(--color-moegi)", ink: "var(--color-sumi)", download: true },
+    // Only once the PDF exists, so the tab never leads to a missing file.
+    ...(hasResume ? [{ label: "Resume", href: resumeHref, bg: "var(--color-moegi)", ink: "var(--color-sumi)", download: true }] : []),
 ];
 ---
 

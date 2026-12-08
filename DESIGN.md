@@ -146,6 +146,17 @@ Approved by Zero on 2026-12-07 and built. Projects live in `src/content/projects
 - **All projects page**: Seashell ground, Eosine · Seashell · Black strip, a count line. Rows: 110px period column, name (the first up to 48px), summary, "My part", then a 220px mono spec column (status badge, where, stack) and an arrow. A row links only when its case study is written; otherwise it is a plain row with an anchor (`/projects/#slug`). No filters.
 - **Case study**: an Eosine cover with the back link, title, lede and a Seashell spec sheet (Status with a Moegi dot, Role, Where, When, Team, Stack tags). Below, a Seashell plate with "On this page" (Eosine marker) and a Paper body. Optional note box, "I did" (Black) beside "The team did" (tint), the markdown body, and a delivery track (done = Black, now = Eosine with a "Now" badge, next = 20% Black). Markdown tables read as the decisions table: mono header, first column bold; on phones each row stacks with its column names. Related links: the experience entry and the next project.
 
+## Landing, recruiter cut
+
+Approved by Zero on 2026-12-08 and built. Every spot a recruiter reads carries information about Zero, not about the palette.
+
+- **Band tops** preview their section in mono (employer and tenure, project count, main stack, availability) instead of colour names and hex codes. On phones the bands are one row of short tabs (12px labels) so the name comes first.
+- **Hero**: a Moegi-dot "Open to Software Engineer roles" line top-left; "Software Engineer at PT. LEN Industri"; a bold two-line story (19–23px/700) in place of the focus line and summary; three proof columns (mono label, 15px text) under a 2px Sumi rule; a primary "Email me" button, "Download resume" (outline) and GitHub/LinkedIn text links.
+- **Section headers** keep the colour strips but drop the colour names; the palette credit moves to the footer.
+- **Stack** is grouped by use: At work now, Shipped in projects, Learning now.
+- **Contact** opens with a pitch: "Looking for a Software Engineer?" and the roles Zero is open to.
+- **Links with nothing behind them are hidden**: Resume (band, button, header tab, footer) until `public/resume.pdf` exists; the landing's Blog links until the first post.
+
 ## Page transitions
 
 Cross-document view transitions (`@view-transition`), CSS only plus a small `pagereveal` script. Chrome, Edge and Safari animate; other browsers switch instantly.
