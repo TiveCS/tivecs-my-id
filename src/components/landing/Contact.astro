@@ -2,7 +2,7 @@
 import Icon from "../Icon.astro";
 import Palette from "./Palette.astro";
 import NewTabNote from "../site/NewTabNote.astro";
-import { contacts, newTab } from "../../data/landing";
+import { contacts, newTab, pitch } from "../../data/landing";
 
 // Long addresses wrap before the @ on phones, never mid-word.
 const breakAt = (v: string) => v.split("@");
@@ -16,10 +16,10 @@ const breakAt = (v: string) => v.split("@");
                 { color: "var(--color-eosine)", flex: 1 },
                 { color: "var(--color-moegi)", flex: 1 },
             ]}
-            names="Seashell Pink · Eosine Pink · Moegi"
-            namesClass="text-ink-warm"
         />
         <h2 class="plate-title">Contact</h2>
+        <p class="m-0 max-w-[18ch] text-[clamp(20px,1.7vw,25px)] leading-[1.3] font-black">{pitch.title}</p>
+        <p class="m-0 max-w-[34ch] text-base leading-relaxed text-ink-warm">{pitch.text}</p>
     </div>
     <div>
         {

@@ -3,7 +3,7 @@
 // whose widths follow the given ratios. Hidden on phones.
 interface Props {
     swatches: { color: string; flex: number; outline?: string }[];
-    names: string;
+    names?: string;
     namesClass?: string;
 }
 const { swatches, names, namesClass } = Astro.props;
@@ -22,4 +22,4 @@ const { swatches, names, namesClass } = Astro.props;
         ))
     }
 </div>
-<span class:list={["mono pal", namesClass]}>{names}</span>
+{names && <span class:list={["mono pal", namesClass]}>{names}</span>}

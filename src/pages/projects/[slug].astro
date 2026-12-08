@@ -1,0 +1,204 @@
+---
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import SiteHeader from "../../components/site/SiteHeader.astro";
+import SiteFooter from "../../components/site/SiteFooter.astro";
+import { getProjects, hasCaseStudy, projectHref, projectMeta, type Project } from "../../utils/projects";
+import { jobs, profile, story } from "../../data/landing";
+
+// Only projects with a written case study get a page; the rest stay as rows on /projects.
+export async function getStaticPaths() {
+    const all = await getProjects();
+    return all.filter(hasCaseStudy).map((project) => {
+        const i = all.indexOf(project);
+        return { params: { slug: project.id }, props: { project, next: all[(i + 1) % all.length] } };
+    });
+}
+
+interface Props {
+    project: Project;
+    next: Project;
+}
+const { project, next } = Astro.props;
+const d = project.data;
+const { Content, headings } = await render(project);
+
+const hasWho = d.did.length > 0 || d.teamDid.length > 0;
+const toc = [
+    ...(hasWho ? [{ slug: "contribution", text: "My contribution" }] : []),
+    ...headings.filter((h) => h.depth === 2),
+];
+
+// The experience entry that links to this project, if any.
+const job = jobs.find((j) => j.projects.includes(project.id));
+const storyRow = story.find((s) => s.project === project.id);
+const from = job ? job.title : storyRow?.title;
+
+const spec = [
+    ["Role", d.role],
+    ["Where", d.where],
+    ["When", d.period],
+    ["Team", d.team],
+].filter((r): r is [string, string] => Boolean(r[1]));
+---
+
+<Layout title={`${d.name} | ${profile.name}`} description={d.summary ?? `${d.name}, ${projectMeta(project)}.`} type="article">
+    <SiteHeader current="projects" />
+    <section class="cs-cover">
+        <div class="flex flex-col gap-6">
+            <a class="back-link cs-back" href="/projects/"><Icon name="arrowLeft" size={18} />All projects</a>
+            <h1 class="cs-title">{d.name}</h1>
+            {d.summary && <p class="cs-lede">{d.summary}</p>}
+        </div>
+        <dl class="cs-spec mono">
+            {
+                d.status && (
+                    <>
+                        <dt>Status</dt>
+                        <dd><span class="cs-status"><i aria-hidden="true" />{d.status}</span></dd>
+                    </>
+                )
+            }
+            {
+                spec.map(([k, v]) => (
+                    <>
+                        <dt>{k}</dt>
+                        <dd>{v}</dd>
+                    </>
+                ))
+            }
+            {
+                d.stack.length > 0 && (
+                    <>
+                        <dt>Stack</dt>
+                        <dd class="flex flex-wrap gap-1.5">{d.stack.map((s) => <span class="tag">{s}</span>)}</dd>
+                    </>
+                )
+            }
+        </dl>
+    </section>
+
+    <main class="plate cs-plate flex-1">
+        <aside>
+            {
+                toc.length > 0 && (
+                    <nav class="toc-desk" aria-label="On this page">
+                        <span class="mono text-ink-warm">On this page</span>
+                        <ol class="toc">
+                            {toc.map((h) => <li><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>)}
+                        </ol>
+                    </nav>
+                )
+            }
+        </aside>
+
+        <article class="flex min-w-0 flex-col gap-7">
+            {
+                toc.length > 0 && (
+                    <details class="toc-mob">
+                        <summary class="mono">On this page</summary>
+                        <ol class="toc">
+                            {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+                        </ol>
+                    </details>
+                )
+            }
+            <div class="prose cs-prose">
+                {
+                    d.note && (
+                        <div class="cs-note" role="note">
+                            <Icon name="info" size={22} />
+                            <p>{d.note}</p>
+                        </div>
+                    )
+                }
+                {
+                    hasWho && (
+                        <>
+                            <h2 id="contribution">My contribution</h2>
+                            <div class="cs-who">
+                                {d.did.length > 0 && (
+                                    <div class="me">
+                                        <span class="mono">I did</span>
+                                        <ul>{d.did.map((x) => <li>{x}</li>)}</ul>
+                                    </div>
+                                )}
+                                {d.teamDid.length > 0 && (
+                                    <div class="team">
+                                        <span class="mono text-ink-warm">The team did</span>
+                                        <ul>{d.teamDid.map((x) => <li>{x}</li>)}</ul>
+                                    </div>
+                                )}
+                            </div>
+                        </>
+                    )
+                }
+                <Content />
+                {
+                    d.stages.length > 0 && (
+                        <ol class="cs-steps" aria-label="Delivery status">
+                            {d.stages.map((s) => (
+                                <li class={s.state} aria-current={s.state === "now" ? "step" : undefined}>
+                                    {s.label}
+                                    {s.state === "now" && <span>Now</span>}
+                                </li>
+                            ))}
+                        </ol>
+                    )
+                }
+            </div>
+            <nav class:list={["cs-rel", { solo: !from }]} aria-label="Related">
+                {
+                    from && (
+                        <a href="/#experience">
+                            <span class="mono text-ink-warm">From my experience</span>
+                            <span class="n">{from}</span>
+                        </a>
+                    )
+                }
+                {
+                    next.id !== project.id && (
+                        <a href={projectHref(next)} class="items-end text-right">
+                            <span class="mono flex items-center gap-1.5 text-ink-warm">
+                                Next project<Icon name="arrowRight" size={18} class="arw" />
+                            </span>
+                            <span class="n">{next.data.name}</span>
+                        </a>
+                    )
+                }
+            </nav>
+        </article>
+    </main>
+    <SiteFooter />
+</Layout>
+
+<script>
+    // On phones a table stacks its cells, so each cell carries its column name.
+    for (const table of document.querySelectorAll<HTMLTableElement>(".cs-prose table")) {
+        const names = [...table.querySelectorAll("thead th")].map((th) => th.textContent?.trim() ?? "");
+        for (const row of table.querySelectorAll("tbody tr"))
+            [...row.children].forEach((cell, i) => i > 0 && names[i] && cell.setAttribute("data-label", names[i]));
+    }
+
+    // Marks the section you're reading in the "On this page" list.
+    const links = new Map(
+        [...document.querySelectorAll<HTMLAnchorElement>("[data-toc]")].map((a) => [a.dataset.toc!, a]),
+    );
+    if (links.size) {
+        const seen = new IntersectionObserver(
+            (entries) => {
+                for (const e of entries) {
+                    if (!e.isIntersecting) continue;
+                    for (const a of links.values()) a.removeAttribute("aria-current");
+                    links.get(e.target.id)?.setAttribute("aria-current", "true");
+                }
+            },
+            { rootMargin: "0px 0px -70% 0px" },
+        );
+        for (const id of links.keys()) {
+            const h = document.getElementById(id);
+            if (h) seen.observe(h);
+        }
+    }
+</script>

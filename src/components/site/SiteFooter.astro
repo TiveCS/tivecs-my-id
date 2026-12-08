@@ -6,6 +6,11 @@ import Icon from "../Icon.astro";
 import NewTabNote from "./NewTabNote.astro";
 import { bands, contacts, newTab, profile } from "../../data/landing";
 import type { IconName } from "../../data/graphics";
+import { hasResume, resumeHref } from "../../utils/resume";
+import { getPosts } from "../../utils/blog";
+
+// Blog and Resume links show only once there is something behind them.
+const hasPosts = (await getPosts()).length > 0;
 
 interface Props {
     variant?: "home" | "page";
@@ -15,8 +20,8 @@ const { variant = "page" } = Astro.props;
 const links: { label: string; href: string; icon?: IconName; download?: boolean }[] =
     variant === "home"
         ? [
-              { label: "Blog", href: "/blog" },
-              { label: "Resume (PDF)", href: "/resume.pdf", download: true },
+              ...(hasPosts ? [{ label: "Blog", href: "/blog" }] : []),
+              ...(hasResume ? [{ label: "Resume (PDF)", href: resumeHref, download: true }] : []),
               { label: "Back to top", href: "#top", icon: "arrowUp" },
           ]
         : contacts.map((c) => ({ label: c.label, href: c.href, icon: c.icon }));
@@ -27,6 +32,7 @@ const links: { label: string; href: string; icon?: IconName; download?: boolean 
         <div class="flex flex-col gap-2">
             <span class="text-[28px] font-black tracking-[-0.02em]">{profile.name}</span>
             <span class="mono text-kinari/72">{profile.role} · {profile.location}</span>
+            <span class="mono text-kinari/50">Colours: {profile.paletteCredit}</span>
         </div>
         <nav aria-label={variant === "home" ? "More" : "Elsewhere"} class="flex flex-wrap gap-x-7 gap-y-2">
             {

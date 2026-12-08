@@ -74,7 +74,8 @@
         flex: 0 0 50%;
     }
     .band {
-        flex: 1;
+        flex: 1 1 0;
+        min-width: 0;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -106,6 +107,66 @@
         flex-direction: column;
         gap: 12px;
         align-items: flex-start;
+    }
+    .band-top {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .band-preview {
+        line-height: 1.45;
+    }
+
+    /* ── Hero copy: availability, story, proof, actions ── */
+    .hero-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+    }
+    .open-to {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .open-to i {
+        flex: none;
+        width: 10px;
+        height: 10px;
+        background: var(--color-moegi);
+        box-shadow: 0 0 0 2px var(--color-sumi);
+    }
+    .hero-hook {
+        margin: 14px 0 0;
+        max-width: 40ch;
+        font-size: clamp(19px, 1.6vw, 23px);
+        line-height: 1.4;
+        font-weight: 700;
+        text-wrap: pretty;
+    }
+    .proof {
+        list-style: none;
+        margin: 24px 0 0;
+        padding: 16px 0 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        border-top: 2px solid var(--color-sumi);
+    }
+    .proof li {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+    .proof b {
+        color: var(--color-ink-muted);
+    }
+    .hero-acts {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 24px;
     }
 
     /* ── Section plates ── */
@@ -156,27 +217,462 @@
     .stack svg {
         flex-shrink: 0;
     }
-    .stack li > span {
+    .stack .nm {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+    }
+    .stack .nm > span:first-child {
         font-size: 19px;
         font-weight: 900;
         letter-spacing: -0.01em;
     }
+    .stack .where {
+        font-size: 12px;
+        line-height: 1.3;
+        color: var(--color-ink-moss);
+    }
 
-    .project .shot {
-        transition: background-color 0.25s;
+    /* ── Project cards (landing) ── */
+    .pc-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px 24px;
     }
-    .project:hover .shot {
-        background: #2a2a2a;
+    .pc {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 22px;
+        padding: 28px 64px 28px 28px;
+        background: var(--color-seashell);
+        color: var(--color-black);
+        transition: background-color 0.2s;
     }
-    .project .name {
+    .pc:hover {
+        background: color-mix(in srgb, var(--color-seashell) 60%, var(--color-paper));
+    }
+    .pc.wide {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 40px;
+        padding: 36px 72px 36px 36px;
+    }
+    .pc-a,
+    .pc-b {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+    }
+    .pc.wide .pc-b {
+        justify-content: flex-end;
+    }
+    .pc-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 14px;
+        color: var(--color-ink-warm);
+    }
+    .st {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        min-height: 26px;
+        padding: 0 10px;
+        background: var(--color-black);
+        color: var(--color-seashell);
+    }
+    .pn,
+    .prow .n {
+        margin: 0;
+        font-weight: 900;
         text-decoration: underline;
         text-decoration-color: transparent;
-        text-decoration-thickness: 2px;
-        text-underline-offset: 4px;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 5px;
         transition: text-decoration-color 0.2s;
     }
-    .project:hover .name {
-        text-decoration-color: currentColor;
+    .pn {
+        font-size: 24px;
+        line-height: 1.15;
+        letter-spacing: -0.015em;
+    }
+    .pc.wide .pn {
+        font-size: clamp(32px, 3vw, 44px);
+        letter-spacing: -0.03em;
+    }
+    .pc:hover .pn,
+    .prow.link:hover .n {
+        text-decoration-color: var(--color-eosine);
+    }
+    .pd {
+        max-width: 52ch;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+    .pp {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--color-ink-warm);
+    }
+    .pp b {
+        color: var(--color-black);
+    }
+    .pst {
+        color: var(--color-ink-warm);
+    }
+    .pc-arw {
+        position: absolute;
+        top: 28px;
+        right: 24px;
+    }
+    .pc:hover .arw,
+    .prow.link:hover .arw {
+        transform: translate(4px, -4px);
+    }
+    .pc-all {
+        grid-column: 1 / -1;
+        justify-self: start;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 52px;
+        padding: 0 22px;
+        background: var(--color-black);
+        color: var(--color-seashell);
+        font-size: 16px;
+        font-weight: 900;
+    }
+    .pc-all:hover .arw,
+    .job-link:hover .arw,
+    .cs-rel a:hover .arw {
+        transform: translateX(4px);
+    }
+
+    /* ── Experience: contributions and project links ── */
+    .job-did {
+        margin: 2px 0 0;
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        max-width: 62ch;
+        list-style: disc;
+    }
+    .job-did li {
+        font-size: 16px;
+        line-height: 1.6;
+        color: rgb(248 244 233 / 0.8);
+    }
+    .job-did li::marker {
+        color: var(--color-moegi);
+    }
+    .job-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        font-size: 15px;
+        font-weight: 900;
+        color: var(--color-kinari);
+        text-decoration: underline;
+        text-decoration-color: var(--color-moegi);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 5px;
+    }
+
+    /* ── All projects page ── */
+    .projects-plate {
+        background: var(--color-seashell);
+    }
+    .plist {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 2px solid var(--color-sumi);
+    }
+    .plist > li {
+        scroll-margin-top: 24px;
+    }
+    .prow {
+        display: grid;
+        grid-template-columns: 110px minmax(0, 1fr) minmax(0, 220px) 28px;
+        gap: 28px;
+        padding: 32px 0;
+        border-bottom: 1px solid rgb(28 28 28 / 0.2);
+    }
+    .plist > li:target .prow {
+        box-shadow: inset 6px 0 0 var(--color-eosine);
+        padding-left: 18px;
+    }
+    .prow .yr {
+        padding-top: 10px;
+        font-size: 13px;
+        color: var(--color-ink-warm);
+    }
+    .prow .body {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+    }
+    .prow .n {
+        font-size: 28px;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+    }
+    .prow.lead .n {
+        font-size: clamp(34px, 3.4vw, 48px);
+        letter-spacing: -0.035em;
+    }
+    .prow .desc {
+        max-width: 58ch;
+        font-size: 17px;
+        line-height: 1.6;
+    }
+    .prow .part {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+        max-width: 58ch;
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--color-ink-warm);
+    }
+    .prow .part b {
+        flex: none;
+        color: var(--color-sumi);
+    }
+    .prow .spec {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding-top: 10px;
+        line-height: 1.5;
+        color: var(--color-ink-warm);
+    }
+    .prow .arw {
+        margin-top: 8px;
+    }
+
+    /* ── Case study ── */
+    .cs-cover {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: clamp(24px, 4vw, 64px);
+        padding: clamp(32px, 5vw, 80px) clamp(32px, 5vw, 80px) clamp(40px, 5vw, 72px);
+        background: var(--color-eosine);
+        color: var(--color-black);
+    }
+    .cs-back {
+        text-decoration-color: var(--color-black);
+    }
+    .cs-title {
+        margin: 0;
+        font-size: clamp(44px, 5.4vw, 80px);
+        line-height: 0.98;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        text-wrap: balance;
+    }
+    .cs-lede {
+        margin: 0;
+        max-width: 46ch;
+        font-size: clamp(19px, 1.6vw, 22px);
+        line-height: 1.55;
+        font-weight: 500;
+    }
+    .cs-spec {
+        margin: 0;
+        align-self: end;
+        display: grid;
+        grid-template-columns: 110px minmax(0, 1fr);
+        background: var(--color-seashell);
+    }
+    .cs-spec dt,
+    .cs-spec dd {
+        margin: 0;
+        padding: 14px 18px;
+        border-bottom: 1px solid rgb(17 19 20 / 0.15);
+    }
+    .cs-spec dt {
+        color: var(--color-ink-warm);
+    }
+    .cs-spec dd {
+        font-family: var(--font-tivecs);
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0;
+    }
+    .cs-spec > :nth-last-child(-n + 2) {
+        border-bottom: 0;
+    }
+    .cs-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 28px;
+        padding: 0 10px;
+        background: var(--color-black);
+        color: var(--color-seashell);
+        font-family: var(--font-mono);
+        font-size: 12px;
+    }
+    .cs-status i {
+        width: 8px;
+        height: 8px;
+        background: var(--color-moegi);
+    }
+    .cs-plate {
+        background: var(--color-seashell);
+    }
+    .cs-plate .toc,
+    .cs-plate .toc-mob {
+        border-top-color: var(--color-sumi);
+    }
+    .cs-plate .toc a:hover {
+        text-decoration-color: var(--color-eosine);
+    }
+    .cs-plate .toc a[aria-current="true"]::before {
+        background: var(--color-eosine);
+    }
+    .prose.cs-prose a {
+        text-decoration-color: var(--color-eosine);
+    }
+    .prose.cs-prose li::marker {
+        color: var(--color-ink-warm);
+    }
+    .cs-note {
+        display: flex;
+        gap: 14px;
+        padding: 20px 24px;
+        background: var(--color-seashell);
+    }
+    .cs-note svg {
+        flex: none;
+        margin-top: 3px;
+    }
+    .prose .cs-note p {
+        margin: 0;
+        font-size: 16px;
+    }
+    .cs-who {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+    .cs-who > div {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px 22px;
+    }
+    .cs-who .me {
+        background: var(--color-black);
+        color: var(--color-seashell);
+    }
+    .cs-who .me li::marker {
+        color: var(--color-eosine);
+    }
+    .cs-who .team {
+        background: rgb(28 28 28 / 0.05);
+    }
+    .cs-who:has(> div:only-child) {
+        grid-template-columns: 1fr;
+    }
+    .prose .cs-who li {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+    /* Markdown tables read like the decisions table. */
+    .prose.cs-prose table {
+        display: table;
+        width: 100%;
+        border-top: 2px solid var(--color-sumi);
+    }
+    .prose.cs-prose th,
+    .prose.cs-prose td {
+        padding: 18px 20px 18px 0;
+        vertical-align: top;
+        line-height: 1.55;
+    }
+    .prose.cs-prose thead th {
+        padding: 10px 20px 10px 0;
+        border-bottom: 1px solid rgb(28 28 28 / 0.15);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: var(--color-ink-warm);
+    }
+    .prose.cs-prose tbody td:first-child {
+        width: 32%;
+        font-size: 17px;
+        font-weight: 900;
+    }
+    .cs-steps {
+        list-style: none !important;
+        padding: 0 !important;
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+        gap: 0 !important;
+    }
+    .prose .cs-steps li {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 14px;
+        font-size: 15px;
+        font-weight: 700;
+        border-top: 6px solid var(--color-black);
+    }
+    .prose .cs-steps li.next {
+        border-top-color: rgb(17 19 20 / 0.2);
+        color: var(--color-ink-muted);
+    }
+    .prose .cs-steps li.now {
+        border-top-color: var(--color-eosine);
+    }
+    .prose .cs-steps li span {
+        align-self: flex-start;
+        padding: 2px 8px;
+        background: var(--color-black);
+        color: var(--color-seashell);
+        font-family: var(--font-mono);
+        font-size: 12px;
+    }
+    .cs-rel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+    .cs-rel.solo a {
+        grid-column: 2;
+    }
+    .cs-rel a {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 24px;
+        background: rgb(28 28 28 / 0.06);
+        transition: background-color 0.2s;
+    }
+    .cs-rel a:hover {
+        background: rgb(28 28 28 / 0.12);
+    }
+    .cs-rel .n {
+        font-size: 20px;
+        font-weight: 900;
+        letter-spacing: -0.01em;
     }
 
     .ct {
@@ -209,14 +705,6 @@
         transform: translate(4px, -4px);
     }
 
-    /* ── Hero shortcuts ── */
-    .quick {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px 28px;
-        padding-top: 20px;
-        border-top: 2px solid var(--color-sumi);
-    }
     .quick-link,
     .site-foot-link {
         display: inline-flex;
@@ -246,7 +734,12 @@
     .post-pn a:focus-visible,
     .prose a:focus-visible,
     .btn:focus-visible,
-    .chip:focus-visible {
+    .chip:focus-visible,
+    .pc:focus-visible,
+    .pc-all:focus-visible,
+    .prow.link:focus-visible,
+    .job-link:focus-visible,
+    .cs-rel a:focus-visible {
         outline: 3px solid currentColor;
         outline-offset: 2px;
     }
@@ -863,49 +1356,166 @@
             padding: 12px;
             gap: 10px;
         }
-        .stack li > span {
+        .stack .nm > span:first-child {
             font-size: 16px;
+        }
+        .pc-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .pc,
+        .pc.wide {
+            grid-column: auto;
+            display: flex;
+            gap: 22px;
+            padding: 24px;
+        }
+        .pc-top {
+            padding-right: 36px;
+        }
+        .pc-arw {
+            top: 24px;
+            right: 20px;
+        }
+        .pc-all {
+            justify-self: stretch;
+            justify-content: center;
+        }
+        .prow {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 12px;
+            padding: 26px 0;
+        }
+        .prow .yr {
+            padding-top: 0;
+        }
+        .prow .yr:empty {
+            display: none;
+        }
+        .prow > .arw,
+        .prow > span:last-child:empty {
+            display: none;
+        }
+        .prow .spec {
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            padding-top: 0;
+        }
+        .prow .part {
+            flex-direction: column;
+            gap: 2px;
+        }
+        .cs-cover {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .cs-prose {
+            margin: 0 calc(-1 * clamp(32px, 5vw, 80px));
+        }
+        .cs-who,
+        .cs-rel {
+            grid-template-columns: 1fr;
+        }
+        .cs-rel.solo a {
+            grid-column: auto;
+        }
+        .prose.cs-prose thead {
+            display: none;
+        }
+        .prose.cs-prose table,
+        .prose.cs-prose tbody {
+            display: block;
+        }
+        .prose.cs-prose tr {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgb(28 28 28 / 0.15);
+        }
+        .prose.cs-prose th,
+        .prose.cs-prose td {
+            padding: 0;
+            border: 0;
+            width: auto !important;
+        }
+        .prose.cs-prose td[data-label]::before {
+            content: attr(data-label);
+            display: block;
+            margin-top: 6px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--color-ink-warm);
+        }
+        .cs-steps {
+            grid-template-columns: 1fr;
+        }
+        .prose .cs-steps li {
+            flex-direction: row;
+            justify-content: space-between;
+            padding: 12px 0 12px 14px;
+            border-top: 0;
+            border-left: 6px solid var(--color-black);
+        }
+        .prose .cs-steps li.next {
+            border-left-color: rgb(17 19 20 / 0.2);
+        }
+        .prose .cs-steps li.now {
+            border-left-color: var(--color-eosine);
         }
         .stack svg {
             width: 30px;
             height: 30px;
         }
+        /* Phones: the bands become one row of tabs, so the name comes first. */
         .bands {
             flex-basis: auto;
-            flex-direction: column;
         }
         .band,
         .band:hover,
         .band:focus-visible {
-            flex: none;
-            flex-direction: row;
-            justify-content: flex-start;
-            gap: 14px;
+            flex: 1 1 0;
+            justify-content: center;
             align-items: center;
-            padding: 16px 20px;
-            min-height: 56px;
+            padding: 10px 2px;
+            min-height: 52px;
+        }
+        .band-top,
+        .band-hint {
+            display: none;
         }
         .band-label {
             writing-mode: horizontal-tb;
             transform: none;
-            font-size: 22px;
+            font-size: 12px;
+            letter-spacing: 0;
+            text-align: center;
         }
         .band-foot {
-            flex-direction: row-reverse;
             align-items: center;
-            flex: 1;
-            justify-content: space-between;
+        }
+        .hero-meta {
+            flex-direction: column;
+            gap: 6px;
+        }
+        .proof {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 14px;
+        }
+        .hero-acts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 16px;
+        }
+        .hero-acts .btn {
+            grid-column: 1 / -1;
+            justify-content: center;
         }
         .plate {
             grid-template-columns: minmax(0, 1fr);
         }
         .plate > :first-child {
             position: static;
-        }
-        .quick {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4px 16px;
         }
         .site-top {
             flex-direction: column;
@@ -1076,6 +1686,73 @@
         .swatch-strip > span:nth-child(3) {
             animation-range: entry 50% cover 40%;
         }
+    }
+}
+
+/* ── Page transitions (cross-document view transitions) ──
+   Chrome, Edge and Safari animate; other browsers switch pages instantly.
+   The type (wipe or fade) is chosen in Layout.astro on pagereveal. */
+@view-transition {
+    navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.2s;
+}
+.vt-wipe {
+    display: none;
+}
+html:active-view-transition-type(wipe) .vt-wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    view-transition-name: wipe;
+}
+html:active-view-transition-type(wipe)::view-transition-old(root) {
+    animation: vt-hide 0.7s linear both;
+}
+html:active-view-transition-type(wipe)::view-transition-new(root) {
+    animation: vt-show 0.7s linear both;
+}
+html:active-view-transition-type(wipe)::view-transition-group(wipe) {
+    animation: none;
+}
+html:active-view-transition-type(wipe)::view-transition-new(wipe) {
+    animation: vt-wipe 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes vt-hide {
+    0%,
+    44% {
+        opacity: 1;
+    }
+    45%,
+    100% {
+        opacity: 0;
+    }
+}
+@keyframes vt-show {
+    0%,
+    44% {
+        opacity: 0;
+    }
+    45%,
+    100% {
+        opacity: 1;
+    }
+}
+@keyframes vt-wipe {
+    0% {
+        transform: translateY(100%);
+    }
+    42%,
+    52% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-100%);
     }
 }
 
