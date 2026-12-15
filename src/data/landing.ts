@@ -21,7 +21,7 @@ export const profile = {
 // Three proof lines under the hero story. Each one is a fact, not an adjective.
 export const proof: { label: string; text: string }[] = [
   { label: "Raises the bar", text: "Brought the team's first unit tests and a testable component library." },
-  { label: "Leads", text: "Led 4 engineers and 5 accounting experts on a capstone." },
+  { label: "Relied on", text: "The engineer a 9-person capstone team relied on most." },
   { label: "Ships", text: "Built for two audit units at LEN, and used by Telkom." },
 ];
 
@@ -63,7 +63,7 @@ export type Band = {
 // Order chosen by Zero: Resume sits nearest the centre of attention.
 export const bands: Band[] = [
   { href: "#experience", label: "Experience", hint: "Work & story", icon: "briefcase", swatch: "Sumi", hex: "#1C1C1C", bg: "var(--color-sumi)", preview: ["PT. LEN Industri", lenTenure] },
-  { href: "#projects", label: "Projects", hint: "Selected work", icon: "folder", swatch: "Eosine Pink", hex: "#F37F94", bg: "var(--color-eosine)", preview: ["4 projects", "2 at LEN"] },
+  { href: "#projects", label: "Projects", hint: "Selected work", icon: "folder", swatch: "Eosine Pink", hex: "#F37F94", bg: "var(--color-eosine)", preview: ["5 projects", "2 at LEN"] },
   { href: "#stack", label: "Stack", hint: "Tools I use", icon: "stack", swatch: "Yellow Green", hex: "#AFD472", bg: "var(--color-yellow-green)", preview: ["C#, .NET", "React, NestJS"] },
   { href: "#contact", label: "Contact Me", hint: "Get in touch", icon: "chat", swatch: "Seashell Pink", hex: "#FDD4BD", bg: "var(--color-seashell)", preview: ["Open to", "new roles"] },
   // Shown only once public/resume.pdf exists (see src/utils/resume.ts).
@@ -86,7 +86,7 @@ export const jobs: {
     note: "Build and improve the internal systems LEN's units run their work on, each built to that unit's own procedures.",
     did: [
       "Made the Audit module easier and safer to change: restructured its code and added its first automated tests.",
-      "Helped build LEN's own interface component library, replacing two paid vendor kits so the team could design the screens users needed and test them automatically.",
+      "Built LEN's own interface component library (with AI writing the code), replacing two paid vendor kits so the team could design the screens users needed and test them automatically.",
       "Also worked on the KMS and KPI modules, and write end-to-end tests with Playwright for another module (ongoing).",
     ],
     stack: "C# · .NET · Blazor · MariaDB",
@@ -96,7 +96,7 @@ export const jobs: {
     when: "Jul – Aug 2023",
     title: "Fullstack Developer Intern, Telkom Witel Solo",
     note: "Built AMDA in two months. Telkom Witel Solo used it to track outage repairs, from photo evidence to a bill of quantities in Excel.",
-    did: [],
+    did: ["Wrote all of AMDA's code by hand, front end and back end, as the only developer."],
     stack: "React · NestJS · PostgreSQL",
     projects: ["amda"],
   },
@@ -107,7 +107,7 @@ export const story: { when: string; title: string; note: string; project?: strin
     when: "2024",
     title: "Graduated, with SIABDes TAXIon",
     project: "siabdes-taxion",
-    note: "Capstone: led a 4-engineer team building accounting software for village-owned enterprises (BUMDes), with 5 accounting experts on the SAK EMKM rules.",
+    note: "Capstone: back-end developer on a 4-engineer team building accounting software for village-owned enterprises (BUMDes), with 5 accounting experts on the SAK EMKM rules.",
   },
   { when: "2022", title: "Switched to web development", note: "Back ends with NestJS, then React and Next.js in 2023." },
   { when: "2020", title: "College", note: "Telkom University, Rekayasa Perangkat Lunak (bachelor's)." },
@@ -120,6 +120,7 @@ export const story: { when: string; title: string; note: string; project?: strin
 export const usedAt: Record<string, string> = {
   Java: "Personal",
   "C#": "Work",
+  Redis: "Work · Internship",
   TypeScript: "Internship · Capstone",
   Go: "Learning",
   ".NET": "Work",
@@ -139,7 +140,7 @@ export const usedAt: Record<string, string> = {
 
 // Grouped by how each tool is used, so depth reads at a glance.
 export const stackGroups: { label: string; items: string[] }[] = [
-  { label: "At work now", items: ["C#", ".NET", "Blazor", "MariaDB", "Docker", "Playwright"] },
+  { label: "At work now", items: ["C#", ".NET", "Blazor", "MariaDB", "Redis", "Docker", "Playwright"] },
   { label: "Shipped in projects", items: ["TypeScript", "React", "Next.js", "NestJS", "Node.js", "Tailwind CSS", "PostgreSQL", "Java"] },
   { label: "Learning now", items: ["Go", "Echo", "AWS"] },
 ];
